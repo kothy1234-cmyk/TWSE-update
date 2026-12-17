@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台股法人籌碼監控儀表板</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂捲軸與微調樣式 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- 頂部導覽與狀態列 -->
+  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">台股法人籌碼監控儀表板</h1>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+              資料狀態：模擬盤後數據（支援 CSV 匯入擴充）
+            </span>
+            <span class="hidden md:inline text-slate-500">|</span>
+            <span class="hidden md:inline">台股習慣色：紅漲/買超・綠跌/賣超</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 市場情境切換器 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="scenarioSelect" class="text-xs font-medium text-slate-400">模擬市場情境：</label>
+        <select id="scenarioSelect" class="bg-slate-800 border border-slate-700 text-slate-100 text-xs sm:text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+          <option value="arbitrage">正價差套利盤（外資買現貨・空期貨）</option>
+          <option value="hedging">避險壓盤（期貨空單大增・現貨觀望）</option>
+          <option value="divergence">土洋對作（外資調節・投信作帳護盤）</option>
+          <option value="bullish">多頭共振（外資期現貨同步偏多）</option>
+          <option value="bearish">空方調節（外資期現貨雙賣）</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- 大盤期現貨聯動警示橫幅 (Dynamic Alert Banner) -->
+    <section id="alertBanner" class="rounded-2xl border p-4 sm:p-5 transition-all duration-300 bg-slate-900/80 border-amber-500/40 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="bannerBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              ⚠️ 系統判定：避險 / 正價差套利
+            </span>
+            <span id="bannerSubText" class="text-xs text-slate-400">更新時間：15:00 盤後結算</span>
+          </div>
+          <h2 id="bannerTitle" class="text-base sm:text-lg font-bold text-white">
+            外資現貨買超但期貨空單大增 → 可能為避險或正價差套利
+          </h2>
+          <p id="bannerDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+            台指期近月高於加權指數形成正價差，外資電腦程式同步「買進權值現貨、放空台指期」鎖定無風險收斂價差；不宜單純以期貨空單口數視為崩盤訊號。
+          </p>
+        </div>
+
+        <!-- 期現貨數據小卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 shrink-0">
+          <div class="bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800">
+            <div class="text-[11px] text-slate-400">加權指數</div>
+            <div id="metricTaiex" class="text-sm sm:text-base font-bold tabular-nums text-rose-400">23,145.20</div>
+          </div>
+          <div class="bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800">
+            <div class="text-[11px] text-slate-400">台指期近月</div>
+            <div id="metricTx" class="text-sm sm:text-base font-bold tabular-nums text-rose-400">23,238.00</div>
+          </div>
+          <div class="bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800">
+            <div class="text-[11px] text-slate-400">正逆價差</div>
+            <div id="metricBasis" class="text-sm sm:text-base font-bold tabular-nums text-amber-400">+92.80 點</div>
+          </div>
+          <div class="bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800">
+            <div class="text-[11px] text-slate-400">外資現貨買賣超</div>
+            <div id="metricForeignSpot" class="text-sm sm:text-base font-bold tabular-nums text-rose-400">+168.4 億</div>
+          </div>
+          <div class="bg-slate-950/70 rounded-xl px-3 py-2 border border-slate-800 col-span-2 sm:col-span-4 lg:col-span-1">
+            <div class="text-[11px] text-slate-400">外資期貨淨未平倉</div>
+            <div id="metricForeignOi" class="text-sm sm:text-base font-bold tabular-nums text-emerald-400">-38,420 口 <span class="text-[11px] font-normal">(-4,150)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動式篩選控制面板 -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+          </svg>
+          <h3 class="text-sm font-semibold text-white">籌碼過濾與真偽篩選面板</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="exportCsvBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            匯出篩選結果 CSV
+          </button>
+          <button id="resetFiltersBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition">
+            重設條件
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-center">
+        <!-- 滑桿組：外資 & 投信連買 -->
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">外資連買天數 ≥</span>
+              <span id="foreignDaysVal" class="font-bold text-rose-400 tabular-nums">0 天</span>
+            </div>
+            <input id="foreignDays" type="range" min="0" max="10" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-500" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">投信連買天數 ≥</span>
+              <span id="trustDaysVal" class="font-bold text-amber-400 tabular-nums">0 天</span>
+            </div>
+            <input id="trustDays" type="range" min="0" max="10" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500" />
+          </div>
+        </div>
+
+        <!-- 開關組：剔除避險 & 排除ETF -->
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-2.5 cursor-pointer select-none group">
+            <div class="relative mt-0.5">
+              <input id="excludeHedge" type="checkbox" checked class="sr-only peer" />
+              <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:bg-indigo-600 transition"></div>
+              <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full transition peer-checked:translate-x-4"></div>
+            </div>
+            <div class="text-xs leading-tight">
+              <div class="font-semibold text-slate-200 group-hover:text-white">剔除自營商避險（權證部位）</div>
+              <div class="text-slate-400">總計只算「自行買賣」，隱藏權證雜訊</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer select-none group">
+            <div class="relative mt-0.5">
+              <input id="excludeEtf" type="checkbox" class="sr-only peer" />
+              <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:bg-amber-600 transition"></div>
+              <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full transition peer-checked:translate-x-4"></div>
+            </div>
+            <div class="text-xs leading-tight">
+              <div class="font-semibold text-slate-200 group-hover:text-white">排除高股息/大型權值 ETF 成分股</div>
+              <div class="text-slate-400">減少被動買盤干擾，鎖定主動籌碼</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- 下拉選單：合計門檻 & 警示訊號 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="netThreshold" class="block text-xs text-slate-400 mb-1">法人有效合計門檻</label>
+            <select id="netThreshold" class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">不限買賣超</option>
+              <option value="0">&gt; 0 張（淨買超）</option>
+              <option value="500">&gt; 500 張</option>
+              <option value="1000">&gt; 1,000 張</option>
+              <option value="3000">&gt; 3,000 張</option>
+            </select>
+          </div>
+          <div>
+            <label for="signalFilter" class="block text-xs text-slate-400 mb-1">警示訊號篩選</label>
+            <select id="signalFilter" class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">全部訊號</option>
+              <option value="strong">強勢土洋合買</option>
+              <option value="trust">投信作帳連買</option>
+              <option value="hedge">自營商避險干擾</option>
+              <option value="sell">外資逆勢調節</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 關鍵字搜尋 -->
+        <div>
+          <label for="searchInput" class="block text-xs text-slate-400 mb-1">搜尋股票代號 / 名稱 / 產業</label>
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="searchInput" type="text" placeholder="例如：2330、台積電、散熱..." class="w-full bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg pl-9 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder:text-slate-600" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI 核心指標卡片 (4 張) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400 mb-1">符合條件檔數</div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiCount" class="text-2xl font-bold text-white tabular-nums">18</span>
+          <span class="text-xs text-slate-500">/ 18 檔監控池</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400 mb-1">強勢警示（土洋合買）</div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiStrongCount" class="text-2xl font-bold text-rose-400 tabular-nums">0</span>
+          <span class="text-xs text-rose-400/80">外資與投信同步買超</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400 mb-1">篩選標的合計 外資 + 投信</div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiFtTotal" class="text-2xl font-bold tabular-nums text-rose-400">0</span>
+          <span class="text-xs text-slate-400">張</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-400">自營商避險（權證）部位</span>
+          <span id="kpiHedgeStatus" class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">已剔除</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiHedgeTotal" class="text-2xl font-bold text-amber-400 tabular-nums">0</span>
+          <span class="text-xs text-slate-400">張雜訊對比</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視覺化圖表區 -->
+    <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <!-- 圖表一：法人買賣超分項堆疊長條圖 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">法人買賣超分項堆疊圖（篩選前 10 檔）</h3>
+            <p class="text-[11px] text-slate-400">直觀比較外資、投信、自營自行買賣與權證避險部位</p>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[290px]">
+          <canvas id="stackedBarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 圖表二：外資現貨 vs 期貨淨口數近 10 日趨勢對照圖 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">外資現貨買賣超 vs 期貨淨未平倉（近 10 日）</h3>
+            <p class="text-[11px] text-slate-400">長條：現貨買賣超（億元）／ 折線：台指期淨口數（口）</p>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[290px]">
+          <canvas id="trendMixedChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動式個股籌碼明細表 -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold text-white">個股籌碼真偽監控明細</h3>
+          <p class="text-[11px] text-slate-400">點擊欄位標題可排序・點擊任一股票列可查看「籌碼真偽解讀報告」</p>
+        </div>
+        <span id="tableCountBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">顯示 18 檔</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-950/80 text-slate-400 text-[11px] sm:text-xs uppercase border-b border-slate-800 select-none">
+              <th class="px-4 py-3 cursor-pointer hover:text-white whitespace-nowrap" data-sort="code">代號 / 名稱 ↕</th>
+              <th class="px-3 py-3 whitespace-nowrap">產業</th>
+              <th class="px-3 py-3 text-right cursor-pointer hover:text-white whitespace-nowrap" data-sort="price">收盤 / 漲跌 ↕</th>
+              <th class="px-3 py-3 text-right cursor-pointer hover:text-white whitespace-nowrap" data-sort="foreign">外資（張 / 連買）↕</th>
+              <th class="px-3 py-3 text-right cursor-pointer hover:text-white whitespace-nowrap" data-sort="trust">投信（張 / 連買）↕</th>
+              <th class="px-3 py-3 text-right cursor-pointer hover:text-white whitespace-nowrap" data-sort="dealerSelf">自營（自行買賣）↕</th>
+              <th class="px-3 py-3 text-right cursor-pointer hover:text-white whitespace-nowrap" data-sort="dealerHedge">自營（避險/權證）↕</th>
+              <th class="px-3 py-3 text-right cursor-pointer hover:text-white whitespace-nowrap" data-sort="effectiveTotal">有效合計（張）↕</th>
+              <th class="px-4 py-3 whitespace-nowrap">系統警示訊號</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody" class="divide-y divide-slate-800/80">
+            <!-- JS 動態渲染 -->
+          </tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="hidden py-12 text-center text-slate-400 text-sm">
+        目前沒有符合篩選條件的個股，請放寬連買天數或清除關鍵字。
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 個股籌碼真偽解讀報告 Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="modalStockTitle" class="text-lg font-bold text-white">2330 台積電</h3>
+            <span id="modalSector" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">半導體</span>
+            <span id="modalEtfTag" class="hidden text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">ETF成分股</span>
+          </div>
+          <p id="modalPriceInfo" class="text-xs text-slate-400 mt-0.5 tabular-nums">收盤 1,065.00 (+2.40%)</p>
+        </div>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">外資</div>
+            <div id="modalForeign" class="text-sm font-bold tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">投信</div>
+            <div id="modalTrust" class="text-sm font-bold tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">自營(自行)</div>
+            <div id="modalDealerSelf" class="text-sm font-bold tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-950 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">自營(避險)</div>
+            <div id="modalDealerHedge" class="text-sm font-bold tabular-nums mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="text-xs font-semibold text-indigo-300 flex items-center gap-1.5">
+            <span>🔍 籌碼真偽解讀報告</span>
+          </div>
+          <ul id="modalReportList" class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+            <!-- 動態產生 -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 複製/匯出通知 Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-800 border border-slate-600 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl">
+    通知訊息
+  </div>
+
+  <script>
+    // 市場情境資料（模擬期現貨聯動狀態與近 10 日趨勢）
+    const marketScenarios = {
+      arbitrage: {
+        badge: '⚠️ 系統判定：避險 / 正價差套利',
+        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        bannerBorder: 'border-amber-500/40',
+        title: '外資現貨買超但期貨空單大增 → 可能為避險或正價差套利',
+        desc: '台指期近月高於加權指數形成正價差，外資程式同步「買進權值現貨、放空台指期」鎖定無風險收斂價差；不宜單純以期貨空單口數視為崩盤訊號。',
+        taiex: '23,145.20', taiexColor: 'text-rose-400',
+        tx: '23,238.00', txColor: 'text-rose-400',
+        basis: '+92.80 點', basisColor: 'text-amber-400',
+        foreignSpot: '+168.4 億', spotColor: 'text-rose-400',
+        foreignOi: '-38,420 口', oiDelta: '(-4,150)', oiColor: 'text-emerald-400',
+        trendSpot: [-42, 18, 65, -25, 88, 112, -15, 74, 132, 168],
+        trendOi: [-28500, -29100, -30400, -31200, -32800, -33500, -33100, -34270, -34270, -38420]
+      },
+      hedging: {
+        badge: '🛡️ 系統判定：避險壓盤模式',
+        badgeClass: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+        bannerBorder: 'border-indigo-500/40',
+        title: '國際利空升溫，外資留現貨但急補台指期空單買保險',
+        desc: '權值股並未出現恐慌拋售，但外資單日大增超過 6,000 口空單保護龐大現貨淨值，盤面容易呈現開高走低或區間震盪。',
+        taiex: '22,890.50', taiexColor: 'text-emerald-400',
+        tx: '22,855.00', txColor: 'text-emerald-400',
+        basis: '-35.50 點', basisColor: 'text-emerald-400',
+        foreignSpot: '-18.2 億', spotColor: 'text-emerald-400',
+        foreignOi: '-43,800 口', oiDelta: '(-6,320)', oiColor: 'text-emerald-400',
+        trendSpot: [45, 22, -12, -35, 10, -8, -24, 15, -10, -18],
+        trendOi: [-26000, -27500, -29000, -31500, -31200, -33000, -35400, -36100, -37480, -43800]
+      },
+      divergence: {
+        badge: '⚔️ 系統判定：土洋對作盤',
+        badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        bannerBorder: 'border-rose-500/40',
+        title: '外資調節大型權值，投信連續鎖碼中小型作帳股',
+        desc: '大型股受匯率或被動資金調節壓力，但國內主動型投信積極承接具有成長題材的中小型股，盤面呈現「指數溫吞、個股點火」。',
+        taiex: '23,012.80', taiexColor: 'text-rose-400',
+        tx: '23,005.00', txColor: 'text-rose-400',
+        basis: '-7.80 點', basisColor: 'text-slate-300',
+        foreignSpot: '-142.6 億', spotColor: 'text-emerald-400',
+        foreignOi: '-32,150 口', oiDelta: '(-1,820)', oiColor: 'text-emerald-400',
+        trendSpot: [32, -45, -80, -60, -110, -95, -120, -105, -128, -143],
+        trendOi: [-22000, -23400, -24500, -26100, -27800, -28900, -29500, -30100, -30330, -32150]
+      },
+      bullish: {
+        badge: '🔥 系統判定：外資期現貨同步偏多',
+        badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        bannerBorder: 'border-rose-500/50',
+        title: '外資大買現貨且同步回補期貨空單 → 多頭共振訊號',
+        desc: '新台幣升值吸引外資回流，期貨淨空單明顯下降、現貨連續買超，屬於最健康的籌碼推升結構。',
+        taiex: '23,480.15', taiexColor: 'text-rose-400',
+        tx: '23,512.00', txColor: 'text-rose-400',
+        basis: '+31.85 點', basisColor: 'text-rose-400',
+        foreignSpot: '+342.8 億', spotColor: 'text-rose-400',
+        foreignOi: '-18,450 口', oiDelta: '(+7,600)', oiColor: 'text-rose-400',
+        trendSpot: [55, 82, 110, 95, 160, 210, 185, 240, 290, 343],
+        trendOi: [-35000, -33200, -31000, -30500, -28000, -26500, -25200, -23800, -26050, -18450]
+      },
+      bearish: {
+        badge: '❄️ 系統判定：外資期現貨雙賣',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        bannerBorder: 'border-emerald-500/40',
+        title: '外資現貨大幅提款且加碼期貨空單 → 留意修正賣壓',
+        desc: '外資在現貨與期貨同步偏空操作，代表對短線趨勢轉為保守，建議提高現金比重並嚴控持股風險。',
+        taiex: '22,410.60', taiexColor: 'text-emerald-400',
+        tx: '22,340.00', txColor: 'text-emerald-400',
+        basis: '-70.60 點', basisColor: 'text-emerald-400',
+        foreignSpot: '-385.2 億', spotColor: 'text-emerald-400',
+        foreignOi: '-46,900 口', oiDelta: '(-5,400)', oiColor: 'text-emerald-400',
+        trendSpot: [-40, -95, -130, -110, -185, -210, -245, -290, -320, -385],
+        trendOi: [-29000, -31000, -33500, -34200, -36500, -38000, -39500, -40800, -41500, -46900]
+      }
+    };
+
+    // 18 檔模擬台股個股資料（包含大型權值、高股息ETF成分股、中小型投信作帳股、權證避險虛胖案例）
+    const stocksData = [
+      { code: '2330', name: '台積電', sector: '半導體', price: 1065, changePct: 2.40, isEtf: true, foreign: 8420, foreignDays: 4, trust: 1120, trustDays: 6, dealerSelf: 310, dealerHedge: 1240 },
+      { code: '2317', name: '鴻海', sector: 'AI伺服器', price: 192.5, changePct: 1.85, isEtf: true, foreign: 6250, foreignDays: 3, trust: 840, trustDays: 2, dealerSelf: 180, dealerHedge: 2890 },
+      { code: '2454', name: '聯發科', sector: '半導體', price: 1385, changePct: 2.97, isEtf: true, foreign: 1950, foreignDays: 5, trust: 420, trustDays: 4, dealerSelf: 95, dealerHedge: 760 },
+      { code: '3017', name: '奇鋐', sector: '散熱', price: 668, changePct: 4.38, isEtf: false, foreign: 1420, foreignDays: 3, trust: 980, trustDays: 8, dealerSelf: 120, dealerHedge: 3150 },
+      { code: '3324', name: '雙鴻', sector: '散熱', price: 712, changePct: 3.19, isEtf: false, foreign: 380, foreignDays: 2, trust: 640, trustDays: 7, dealerSelf: 45, dealerHedge: 2420 },
+      { code: '1519', name: '華城', sector: '重電', price: 635, changePct: 5.13, isEtf: false, foreign: 210, foreignDays: 1, trust: 780, trustDays: 9, dealerSelf: 60, dealerHedge: 4180 },
+      { code: '1513', name: '中興電', sector: '重電', price: 172, changePct: 1.18, isEtf: true, foreign: -450, foreignDays: 0, trust: 520, trustDays: 5, dealerSelf: 25, dealerHedge: 890 },
+      { code: '2382', name: '廣達', sector: 'AI伺服器', price: 298.5, changePct: 2.23, isEtf: true, foreign: 4120, foreignDays: 4, trust: 1350, trustDays: 5, dealerSelf: 140, dealerHedge: 1620 },
+      { code: '3231', name: '緯創', sector: 'AI伺服器', price: 118, changePct: 0.85, isEtf: true, foreign: -1820, foreignDays: 0, trust: 2100, trustDays: 4, dealerSelf: -40, dealerHedge: 1950 },
+      { code: '2603', name: '長榮', sector: '航運', price: 216, changePct: -1.37, isEtf: true, foreign: -3240, foreignDays: 0, trust: 650, trustDays: 3, dealerSelf: -110, dealerHedge: -680 },
+      { code: '2881', name: '富邦金', sector: '金控', price: 91.2, changePct: 0.55, isEtf: true, foreign: 5180, foreignDays: 6, trust: 920, trustDays: 3, dealerSelf: 210, dealerHedge: 150 },
+      { code: '2882', name: '國泰金', sector: '金控', price: 68.8, changePct: -0.29, isEtf: true, foreign: -2150, foreignDays: 0, trust: 410, trustDays: 2, dealerSelf: -80, dealerHedge: 240 },
+      { code: '3661', name: '世芯-KY', sector: 'IP設計', price: 2680, changePct: 3.47, isEtf: false, foreign: 680, foreignDays: 4, trust: 310, trustDays: 6, dealerSelf: 40, dealerHedge: 1850 },
+      { code: '6669', name: '緯穎', sector: 'AI伺服器', price: 2295, changePct: 2.00, isEtf: false, foreign: 420, foreignDays: 3, trust: 260, trustDays: 5, dealerSelf: 35, dealerHedge: 1120 },
+      { code: '3583', name: '辛耘', sector: '半導體設備', price: 425, changePct: 4.94, isEtf: false, foreign: 150, foreignDays: 1, trust: 590, trustDays: 10, dealerSelf: 30, dealerHedge: 2640 },
+      { code: '6187', name: '萬潤', sector: '半導體設備', price: 392, changePct: 1.55, isEtf: false, foreign: -320, foreignDays: 0, trust: 480, trustDays: 6, dealerSelf: 15, dealerHedge: 1980 },
+      { code: '2303', name: '聯電', sector: '半導體', price: 46.8, changePct: -1.68, isEtf: true, foreign: -9850, foreignDays: 0, trust: 1450, trustDays: 2, dealerSelf: -220, dealerHedge: -410 },
+      { code: '8299', name: '群聯', sector: '記憶體IC', price: 518, changePct: 2.57, isEtf: false, foreign: 890, foreignDays: 2, trust: 340, trustDays: 4, dealerSelf: 80, dealerHedge: 520 }
+    ];
+
+    // 狀態管理
+    let state = {
+      scenario: 'arbitrage',
+      foreignDays: 0,
+      trustDays: 0,
+      excludeHedge: true,
+      excludeEtf: false,
+      netThreshold: 'all',
+      signalFilter: 'all',
+      search: '',
+      sortCol: 'effectiveTotal',
+      sortDir: 'desc'
+    };
+
+    let stackedChartInstance = null;
+    let trendChartInstance = null;
+
+    // 工具：格式化數字（千分位 + 正負號）
+    function fmtNum(num, showSign = true) {
+      const sign = showSign && num > 0 ? '+' : '';
+      return sign + num.toLocaleString('zh-TW');
+    }
+
+    // 取得台股漲跌色（紅漲/買超、綠跌/賣超）
+    function colorClass(val) {
+      if (val > 0) return 'text-rose-400';
+      if (val < 0) return 'text-emerald-400';
+      return 'text-slate-400';
+    }
+
+    // 計算個股有效合計與警示標籤
+    function enrichStock(stock) {
+      const effectiveTotal = state.excludeHedge
+        ? (stock.foreign + stock.trust + stock.dealerSelf)
+        : (stock.foreign + stock.trust + stock.dealerSelf + stock.dealerHedge);
+
+      let signalType = 'neutral';
+      let signalBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">盤整觀察</span>';
+
+      // 判定優先順序
+      if (stock.foreign > 0 && stock.trust > 0 && (stock.foreignDays >= 2 || stock.trustDays >= 2)) {
+        signalType = 'strong';
+        signalBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">🔥 土洋合買</span>';
+      } else if (stock.dealerHedge >= 1500 && Math.abs(stock.dealerSelf) < 200) {
+        signalType = 'hedge';
+        signalBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚠️ 權證避險虛胖</span>';
+      } else if (stock.trustDays >= 5 && stock.trust > 0) {
+        signalType = 'trust';
+        signalBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">🎯 投信鎖碼</span>';
+      } else if (stock.foreign <= -1000) {
+        signalType = 'sell';
+        signalBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">❄️ 法人調節</span>';
+      }
+
+      return { ...stock, effectiveTotal, signalType, signalBadge };
+    }
+
+    // 篩選與排序
+    function getFilteredStocks() {
+      const q = state.search.trim().toLowerCase();
+      let list = stocksData.map(enrichStock).filter(s => {
+        if (s.foreignDays < state.foreignDays) return false;
+        if (s.trustDays < state.trustDays) return false;
+        if (state.excludeEtf && s.isEtf) return false;
+        if (state.netThreshold !== 'all' && s.effectiveTotal <= Number(state.netThreshold)) return false;
+        if (state.signalFilter !== 'all' && s.signalType !== state.signalFilter) return false;
+        if (q && !(s.code.includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        let va = a[state.sortCol];
+        let vb = b[state.sortCol];
+        if (typeof va === 'string') {
+          return state.sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        return state.sortDir === 'asc' ? va - vb : vb - va;
+      });
+
+      return list;
+    }
+
+    // 更新頂部警示橫幅
+    function updateBanner() {
+      const sc = marketScenarios[state.scenario];
+      const banner = document.getElementById('alertBanner');
+      banner.className = `rounded-2xl border p-4 sm:p-5 transition-all duration-300 bg-slate-900/80 shadow-lg ${sc.bannerBorder}`;
+
+      const badge = document.getElementById('bannerBadge');
+      badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${sc.badgeClass}`;
+      badge.textContent = sc.badge;
+
+      document.getElementById('bannerTitle').textContent = sc.title;
+      document.getElementById('bannerDesc').textContent = sc.desc;
+
+      const mTaiex = document.getElementById('metricTaiex');
+      mTaiex.textContent = sc.taiex;
+      mTaiex.className = `text-sm sm:text-base font-bold tabular-nums ${sc.taiexColor}`;
+
+      const mTx = document.getElementById('metricTx');
+      mTx.textContent = sc.tx;
+      mTx.className = `text-sm sm:text-base font-bold tabular-nums ${sc.txColor}`;
+
+      const mBasis = document.getElementById('metricBasis');
+      mBasis.textContent = sc.basis;
+      mBasis.className = `text-sm sm:text-base font-bold tabular-nums ${sc.basisColor}`;
+
+      const mSpot = document.getElementById('metricForeignSpot');
+      mSpot.textContent = sc.foreignSpot;
+      mSpot.className = `text-sm sm:text-base font-bold tabular-nums ${sc.spotColor}`;
+
+      const mOi = document.getElementById('metricForeignOi');
+      mOi.innerHTML = `${sc.foreignOi} <span class="text-[11px] font-normal">${sc.oiDelta}</span>`;
+      mOi.className = `text-sm sm:text-base font-bold tabular-nums ${sc.oiColor}`;
+    }
+
+    // 更新 KPI 卡片
+    function updateKPIs(filtered) {
+      document.getElementById('kpiCount').textContent = filtered.length;
+      const strongCount = filtered.filter(s => s.signalType === 'strong').length;
+      document.getElementById('kpiStrongCount').textContent = strongCount;
+
+      const ftTotal = filtered.reduce((acc, s) => acc + s.foreign + s.trust, 0);
+      const kpiFt = document.getElementById('kpiFtTotal');
+      kpiFt.textContent = fmtNum(ftTotal);
+      kpiFt.className = `text-2xl font-bold tabular-nums ${colorClass(ftTotal)}`;
+
+      const hedgeTotal = filtered.reduce((acc, s) => acc + s.dealerHedge, 0);
+      document.getElementById('kpiHedgeTotal').textContent = fmtNum(hedgeTotal);
+      const hedgeStatus = document.getElementById('kpiHedgeStatus');
+      if (state.excludeHedge) {
+        hedgeStatus.textContent = '已剔除';
+        hedgeStatus.className = 'text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
+      } else {
+        hedgeStatus.textContent = '含入計算';
+        hedgeStatus.className = 'text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      }
+    }
+
+    // 渲染表格
+    function renderTable(filtered) {
+      const tbody = document.getElementById('stockTableBody');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('tableCountBadge').textContent = `顯示 ${filtered.length} 檔`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(s => {
+        const hedgeCellStyle = state.excludeHedge
+          ? 'text-slate-500 line-through opacity-60'
+          : colorClass(s.dealerHedge);
+
+        return `
+          <tr class="hover:bg-slate-800/60 transition cursor-pointer" data-code="${s.code}">
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs text-slate-400">${s.code}</span>
+                <span class="font-semibold text-white">${s.name}</span>
+                ${s.isEtf ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">ETF</span>' : ''}
+              </div>
+            </td>
+            <td class="px-3 py-3 text-slate-400 whitespace-nowrap">${s.sector}</td>
+            <td class="px-3 py-3 text-right whitespace-nowrap tabular-nums">
+              <div class="font-semibold ${colorClass(s.changePct)}">${s.price.toFixed(1)}</div>
+              <div class="text-[11px] ${colorClass(s.changePct)}">${s.changePct > 0 ? '+' : ''}${s.changePct.toFixed(2)}%</div>
+            </td>
+            <td class="px-3 py-3 text-right whitespace-nowrap tabular-nums">
+              <div class="font-semibold ${colorClass(s.foreign)}">${fmtNum(s.foreign)}</div>
+              ${s.foreignDays > 0 ? `<span class="inline-block text-[10px] px-1.5 rounded bg-rose-500/15 text-rose-300">連${s.foreignDays}買</span>` : `<span class="text-[10px] text-slate-500">-</span>`}
+            </td>
+            <td class="px-3 py-3 text-right whitespace-nowrap tabular-nums">
+              <div class="font-semibold ${colorClass(s.trust)}">${fmtNum(s.trust)}</div>
+              ${s.trustDays > 0 ? `<span class="inline-block text-[10px] px-1.5 rounded bg-amber-500/15 text-amber-300">連${s.trustDays}買</span>` : `<span class="text-[10px] text-slate-500">-</span>`}
+            </td>
+            <td class="px-3 py-3 text-right whitespace-nowrap tabular-nums font-medium ${colorClass(s.dealerSelf)}">
+              ${fmtNum(s.dealerSelf)}
+            </td>
+            <td class="px-3 py-3 text-right whitespace-nowrap tabular-nums ${hedgeCellStyle}">
+              ${fmtNum(s.dealerHedge)}
+            </td>
+            <td class="px-3 py-3 text-right whitespace-nowrap tabular-nums font-bold ${colorClass(s.effectiveTotal)}">
+              ${fmtNum(s.effectiveTotal)}
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">${s.signalBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // 綁定點擊列開啟 Modal
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const code = tr.getAttribute('data-code');
+          const stock = filtered.find(item => item.code === code);
+          if (stock) openDetailModal(stock);
+        });
+      });
+    }
+
+    // 更新圖表
+    function updateCharts(filtered) {
+      // 圖表一：法人買賣超分項堆疊長條圖（前 10 檔）
+      const top10 = filtered.slice(0, 10);
+      const labels = top10.map(s => `${s.name}`);
+
+      const datasets = [
+        { label: '外資', data: top10.map(s => s.foreign), backgroundColor: '#f43f5e', borderRadius: 4 },
+        { label: '投信', data: top10.map(s => s.trust), backgroundColor: '#f59e0b', borderRadius: 4 },
+        { label: '自營(自行)', data: top10.map(s => s.dealerSelf), backgroundColor: '#6366f1', borderRadius: 4 }
+      ];
+      if (!state.excludeHedge) {
+        datasets.push({ label: '自營(避險/權證)', data: top10.map(s => s.dealerHedge), backgroundColor: '#64748b', borderRadius: 4 });
+      }
+
+      if (stackedChartInstance) stackedChartInstance.destroy();
+      const ctx1 = document.getElementById('stackedBarChart').getContext('2d');
+      stackedChartInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              borderColor: '#334155',
+              borderWidth: 1,
+              titleColor: '#f8fafc',
+              bodyColor: '#cbd5e1'
+            }
+          },
+          scales: {
+            x: { stacked: true, ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { display: false } },
+            y: { stacked: true, ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: '#1e293b' } }
+          }
+        }
+      });
+
+      // 圖表二：外資現貨 vs 期貨淨口數近 10 日趨勢對照圖
+      const sc = marketScenarios[state.scenario];
+      const dayLabels = ['D-9', 'D-8', 'D-7', 'D-6', 'D-5', 'D-4', 'D-3', 'D-2', 'D-1', '今日'];
+
+      if (trendChartInstance) trendChartInstance.destroy();
+      const ctx2 = document.getElementById('trendMixedChart').getContext('2d');
+      trendChartInstance = new Chart(ctx2, {
+        data: {
+          labels: dayLabels,
+          datasets: [
+            {
+              type: 'bar',
+              label: '外資現貨買賣超 (億)',
+              data: sc.trendSpot,
+              backgroundColor: sc.trendSpot.map(v => v >= 0 ? 'rgba(244, 63, 94, 0.7)' : 'rgba(16, 185, 129, 0.7)'),
+              borderRadius: 4,
+              yAxisID: 'ySpot'
+            },
+            {
+              type: 'line',
+              label: '外資台指期淨口數',
+              data: sc.trendOi,
+              borderColor: '#818cf8',
+              backgroundColor: '#818cf8',
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 3,
+              yAxisID: 'yOi'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              borderColor: '#334155',
+              borderWidth: 1
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { display: false } },
+            ySpot: {
+              type: 'linear', position: 'left',
+              ticks: { color: '#94a3b8', font: { size: 11 } },
+              grid: { color: '#1e293b' },
+              title: { display: true, text: '億元', color: '#64748b', font: { size: 10 } }
+            },
+            yOi: {
+              type: 'linear', position: 'right',
+              ticks: { color: '#818cf8', font: { size: 11 } },
+              grid: { display: false },
+              title: { display: true, text: '口數', color: '#818cf8', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // 開啟個股解讀報告 Modal
+    function openDetailModal(s) {
+      document.getElementById('modalStockTitle').textContent = `${s.code} ${s.name}`;
+      document.getElementById('modalSector').textContent = s.sector;
+      document.getElementById('modalEtfTag').classList.toggle('hidden', !s.isEtf);
+      document.getElementById('modalPriceInfo').textContent = `收盤價 ${s.price.toFixed(1)} 元（${s.changePct > 0 ? '+' : ''}${s.changePct.toFixed(2)}%）`;
+
+      const setCard = (id, val) => {
+        const el = document.getElementById(id);
+        el.textContent = fmtNum(val) + ' 張';
+        el.className = `text-sm font-bold tabular-nums mt-0.5 ${colorClass(val)}`;
+      };
+      setCard('modalForeign', s.foreign);
+      setCard('modalTrust', s.trust);
+      setCard('modalDealerSelf', s.dealerSelf);
+      setCard('modalDealerHedge', s.dealerHedge);
+
+      // 產生動態籌碼解讀
+      const notes = [];
+      if (s.foreign > 0 && s.foreignDays >= 3) {
+        notes.push(`外資連續買超 ${s.foreignDays} 日（今日 ${fmtNum(s.foreign)} 張），呈現趨勢性回補或長線資金佈局。`);
+      } else if (s.foreign < -1000) {
+        notes.push(`外資今日大幅調節 ${fmtNum(s.foreign)} 張，需留意匯率波動或國際指數權重調整帶來的短線賣壓。`);
+      } else {
+        notes.push(`外資今日動向相對溫和（${fmtNum(s.foreign)} 張），無明顯極端操作。`);
+      }
+
+      if (s.trust > 0 && s.trustDays >= 5) {
+        notes.push(`投信展現強烈「作帳/鎖碼」企圖，已連續 ${s.trustDays} 日買超${s.isEtf ? '，但需同時留意是否混雜高股息 ETF 被動成分股調整' : '，且非大型 ETF 成分股，主動買盤純度較高'}。`);
+      } else if (s.trust > 0) {
+        notes.push(`投信今日小幅偏多（${fmtNum(s.trust)} 張），可持續追蹤是否形成連續買超。`);
+      }
+
+      if (Math.abs(s.dealerHedge) > 1500 && Math.abs(s.dealerSelf) < 250) {
+        notes.push(`⚠️ <strong>權證避險虛胖警示：</strong>自營商「自行買賣」僅 ${fmtNum(s.dealerSelf)} 張，但「避險」高達 ${fmtNum(s.dealerHedge)} 張，推測是散戶今日大量買進認購權證迫使券商被動買股避險，追高時須防隔日權證獲利了結賣壓。`);
+      } else {
+        notes.push(`自營商自行買賣為 ${fmtNum(s.dealerSelf)} 張、避險為 ${fmtNum(s.dealerHedge)} 張，避險部位干擾程度在正常範圍。`);
+      }
+
+      document.getElementById('modalReportList').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // 關閉 Modal
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') {
+        e.target.classList.add('hidden');
+        e.target.classList.remove('flex');
+      }
+    });
+
+    // 顯示 Toast 提示
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // 匯出 CSV
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const filtered = getFilteredStocks();
+      if (filtered.length === 0) {
+        showToast('沒有資料可匯出');
+        return;
+      }
+      const header = ['代號', '名稱', '產業', '收盤價', '漲跌幅%', '外資買賣超', '外資連買', '投信買賣超', '投信連買', '自營自行買賣', '自營避險', '有效合計'];
+      const rows = filtered.map(s => [
+        s.code, s.name, s.sector, s.price, s.changePct, s.foreign, s.foreignDays, s.trust, s.trustDays, s.dealerSelf, s.dealerHedge, s.effectiveTotal
+      ].join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `台股法人籌碼篩選結果_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已成功匯出 ${filtered.length} 檔篩選結果 CSV`);
+    });
+
+    // 主渲染流程
+    function renderAll() {
+      updateBanner();
+      const filtered = getFilteredStocks();
+      updateKPIs(filtered);
+      renderTable(filtered);
+      updateCharts(filtered);
+    }
+
+    // 綁定控制項事件
+    document.getElementById('scenarioSelect').addEventListener('change', e => {
+      state.scenario = e.target.value;
+      renderAll();
+    });
+    document.getElementById('foreignDays').addEventListener('input', e => {
+      state.foreignDays = Number(e.target.value);
+      document.getElementById('foreignDaysVal').textContent = `${state.foreignDays} 天`;
+      renderAll();
+    });
+    document.getElementById('trustDays').addEventListener('input', e => {
+      state.trustDays = Number(e.target.value);
+      document.getElementById('trustDaysVal').textContent = `${state.trustDays} 天`;
+      renderAll();
+    });
+    document.getElementById('excludeHedge').addEventListener('change', e => {
+      state.excludeHedge = e.target.checked;
+      renderAll();
+    });
+    document.getElementById('excludeEtf').addEventListener('change', e => {
+      state.excludeEtf = e.target.checked;
+      renderAll();
+    });
+    document.getElementById('netThreshold').addEventListener('change', e => {
+      state.netThreshold = e.target.value;
+      renderAll();
+    });
+    document.getElementById('signalFilter').addEventListener('change', e => {
+      state.signalFilter = e.target.value;
+      renderAll();
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderAll();
+    });
+
+    // 重設篩選條件
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.foreignDays = 0;
+      state.trustDays = 0;
+      state.excludeHedge = true;
+      state.excludeEtf = false;
+      state.netThreshold = 'all';
+      state.signalFilter = 'all';
+      state.search = '';
+      document.getElementById('foreignDays').value = 0;
+      document.getElementById('foreignDaysVal').textContent = '0 天';
+      document.getElementById('trustDays').value = 0;
+      document.getElementById('trustDaysVal').textContent = '0 天';
+      document.getElementById('excludeHedge').checked = true;
+      document.getElementById('excludeEtf').checked = false;
+      document.getElementById('netThreshold').value = 'all';
+      document.getElementById('signalFilter').value = 'all';
+      document.getElementById('searchInput').value = '';
+      renderAll();
+      showToast('已重設所有篩選條件');
+    });
+
+    // 表格排序
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.getAttribute('data-sort');
+        if (state.sortCol === col) {
+          state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          state.sortCol = col;
+          state.sortDir = 'desc';
+        }
+        renderAll();
+      });
+    });
+
+    // 初始化渲染
+    window.addEventListener('load', renderAll);
+  </script>
+</body>
+</html>
