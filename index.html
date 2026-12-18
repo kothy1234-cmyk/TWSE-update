@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台股法人籌碼監控儀表板（真實盤後版）</title>
+  <title>台股法人籌碼監控儀表板</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen p-4 md:p-6">
-  <div class="max-w-5xl mx-auto space-y-6">
+  <div class="max-w-6xl mx-auto space-y-5">
     <!-- Header -->
     <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-slate-800 pb-4">
       <div>
@@ -17,42 +17,107 @@
       <div class="text-xs text-slate-400" id="updated-at"></div>
     </header>
 
-    <!-- Market Summary Cards -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">加權指數收盤</div>
-        <div id="taiex-close" class="text-2xl font-bold mt-1">--</div>
-        <div id="taiex-change" class="text-xs mt-1 text-slate-400">--</div>
+    <!-- 系統判定與大盤摘要面板 -->
+    <section class="bg-gradient-to-br from-slate-900 to-slate-900/70 border border-amber-500/30 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="signal-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          ⚠️ 系統判定：分析中...
+        </span>
+        <span id="trade-date-badge" class="text-xs text-slate-400"></span>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">外資現貨買賣超</div>
-        <div id="foreign-spot" class="text-2xl font-bold mt-1">--</div>
-        <div class="text-xs mt-1 text-slate-500">單位：億元</div>
+      <div>
+        <h2 id="signal-title" class="text-lg font-bold text-white">--</h2>
+        <p id="signal-desc" class="text-sm text-slate-300 mt-1 leading-relaxed">--</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">投信現貨買賣超</div>
-        <div id="trust-spot" class="text-2xl font-bold mt-1">--</div>
-        <div class="text-xs mt-1 text-slate-500">單位：億元</div>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">外資台指期淨未平倉</div>
-        <div id="foreign-oi" class="text-2xl font-bold mt-1">--</div>
-        <div class="text-xs mt-1 text-slate-500">單位：口</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs text-slate-400">加權指數收盤</div>
+          <div id="taiex-close" class="text-xl md:text-2xl font-bold mt-1">--</div>
+          <div id="taiex-change" class="text-xs mt-1 text-slate-400">--</div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs text-slate-400">外資現貨買賣超</div>
+          <div id="foreign-spot" class="text-xl md:text-2xl font-bold mt-1">--</div>
+          <div class="text-xs mt-1 text-slate-500">單位：億元</div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs text-slate-400">投信現貨買賣超</div>
+          <div id="trust-spot" class="text-xl md:text-2xl font-bold mt-1">--</div>
+          <div class="text-xs mt-1 text-slate-500">單位：億元</div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="text-xs text-slate-400">外資台指期淨未平倉</div>
+          <div id="foreign-oi" class="text-xl md:text-2xl font-bold mt-1">--</div>
+          <div class="text-xs mt-1 text-slate-500">單位：口</div>
+        </div>
       </div>
     </section>
 
-    <!-- Filter Controls -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
-      <label class="flex items-center gap-2 cursor-pointer">
-        <input id="exclude-hedge" type="checkbox" checked class="w-4 h-4 accent-indigo-500" />
-        <span class="text-sm font-medium">剔除自營商避險（權證部位）</span>
-      </label>
-      <input id="search-input" type="text" placeholder="搜尋股號或名稱（例如 2330）"
-        class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500 w-full md:w-64" />
+    <!-- 籌碼過濾與真偽篩選面板 -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white flex items-center gap-2">🔍 籌碼過濾與真偽篩選面板</h3>
+        <div class="flex items-center gap-2">
+          <button id="export-csv" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
+            ↓ 匯出篩選結果 CSV
+          </button>
+          <button id="reset-filters" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700 transition">
+            重設條件
+          </button>
+        </div>
+      </div>
+
+      <!-- 買賣超方向與分類標籤 -->
+      <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+        <button data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition">全部個股</button>
+        <button data-cat="buy" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">只看買超</button>
+        <button data-cat="sell" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">只看賣超</button>
+        <button data-cat="sync_buy" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">外資＋投信同步買超</button>
+        <button data-cat="trust_only" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">投信作帳（買超 > 500 張）</button>
+        <button data-cat="conflict" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">土洋對作</button>
+      </div>
+
+      <!-- 開關與搜尋 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        <label class="flex items-start gap-2.5 cursor-pointer bg-slate-950/60 border border-slate-800 rounded-xl p-3">
+          <input id="exclude-hedge" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-indigo-500" />
+          <div>
+            <div class="text-sm font-medium text-white">剔除自營商避險（權證部位）</div>
+            <div class="text-xs text-slate-400">總計只算「自行買賣」，隱藏權證雜訊</div>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-2.5 cursor-pointer bg-slate-950/60 border border-slate-800 rounded-xl p-3">
+          <input id="exclude-etf" type="checkbox" class="w-4 h-4 mt-0.5 accent-indigo-500" />
+          <div>
+            <div class="text-sm font-medium text-white">排除 ETF（00 開頭）</div>
+            <div class="text-xs text-slate-400">過濾 0050、0056 等被動資金標的</div>
+          </div>
+        </label>
+
+        <div class="flex flex-col justify-center bg-slate-950/60 border border-slate-800 rounded-xl p-3">
+          <input id="search-input" type="text" placeholder="搜尋股號或名稱（例如 2330）"
+            class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500 w-full" />
+        </div>
+      </div>
+
+      <!-- 排序與門檻 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+        <div>目前顯示 <span id="result-count" class="text-white font-bold">0</span> 檔標的（點擊任一列可查看個股籌碼解讀）</div>
+        <div class="flex items-center gap-2">
+          <span>排序方式：</span>
+          <select id="sort-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-slate-200 focus:outline-none">
+            <option value="total_desc">有效合計（買超由高到低）</option>
+            <option value="total_asc">有效合計（賣超由低到高）</option>
+            <option value="foreign_desc">外資買超張數（由高到低）</option>
+            <option value="trust_desc">投信買超張數（由高到低）</option>
+          </select>
+        </div>
+      </div>
     </section>
 
     <!-- Table -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">
           <thead class="bg-slate-800/80 text-slate-300 text-xs uppercase">
@@ -71,8 +136,21 @@
     </section>
   </div>
 
+  <!-- 個股解讀 Modal -->
+  <div id="detail-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="modal-title" class="text-lg font-bold text-white">--</h3>
+        <button id="modal-close" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="modal-body" class="space-y-3 text-sm text-slate-300"></div>
+    </div>
+  </div>
+
   <script>
     let allStocks = [];
+    let currentCategory = 'all';
+    let lastFiltered = [];
 
     function colorClass(val) {
       if (val > 0) return 'text-rose-400';
@@ -82,25 +160,108 @@
 
     function fmtNum(val) {
       if (val === null || val === undefined) return '--';
-      const prefix = val > 0 ? '+' : '';
-      return prefix + val.toLocaleString('zh-TW');
+      return (val > 0 ? '+' : '') + val.toLocaleString('zh-TW');
+    }
+
+    function updateSignalPanel(data) {
+      const ms = data.market_summary_billion || {};
+      const foreign = ms['外資及陸資(不含外資自營商)'] ?? 0;
+      const trust = ms['投信'] ?? 0;
+      const oi = data.futures_net_oi?.foreign_tx_net_oi;
+
+      let badge = '📊 系統判定：中性整理';
+      let title = '三大法人動向分歧，建議搭配個股籌碼觀察';
+      let desc = '請善用下方篩選面板的「外資＋投信同步買超」與「剔除自營商避險」找出真正有共識的標的。';
+
+      if (foreign > 0 && trust > 0) {
+        badge = '🔥 系統判定：土洋同步作多';
+        title = `外資買超 ${fmtNum(foreign)} 億、投信買超 ${fmtNum(trust)} 億`;
+        desc = '現貨市場呈現外資與投信同步偏多買進，籌碼面共振偏強。';
+      } else if (foreign < 0 && trust > 0) {
+        badge = '⚖️ 系統判定：土洋對作（內資撐盤）';
+        title = `外資賣超 ${fmtNum(foreign)} 億，投信逆勢買超 ${fmtNum(trust)} 億`;
+        desc = '外資調節現貨但內資投信積極承接，建議切換至「投信作帳」或「土洋對作」分類觀察資金集中股。';
+      } else if (foreign > 0 && trust < 0) {
+        badge = '⚖️ 系統判定：外資買、投信結帳';
+        title = `外資買超 ${fmtNum(foreign)} 億，投信賣超 ${fmtNum(trust)} 億`;
+        desc = '大型權值股可能受外資回補帶動，但中小型股須留意投信獲利了結賣壓。';
+      } else if (foreign < 0 && trust < 0) {
+        badge = '⚠️ 系統判定：法人同步調節';
+        title = `外資賣超 ${fmtNum(foreign)} 億、投信賣超 ${fmtNum(trust)} 億`;
+        desc = '現貨籌碼偏空，建議降低追高風險並檢視持股是否有法人連續賣超訊號。';
+      }
+      if (oi === null || oi === undefined) {
+        desc += '（註：目前 data.json 的外資台指期未平倉為空值，可能期交所表格格式需微調。）';
+      }
+
+      document.getElementById('signal-badge').textContent = badge;
+      document.getElementById('signal-title').textContent = title;
+      document.getElementById('signal-desc').textContent = desc;
+    }
+
+    function openDetailModal(s, excludeHedge) {
+      document.getElementById('modal-title').textContent = `${s.code} ${s.name}`;
+      const tags = [];
+      if (s.foreign_net > 0 && s.trust_net > 0) tags.push('<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs">土洋同步買超</span>');
+      if (s.foreign_net * s.trust_net < 0) tags.push('<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs">土洋對作</span>');
+      if (Math.abs(s.dealer_hedge_net) > 500) tags.push('<span class="px-2 py-0.5 rounded bg-slate-700 text-slate-200 text-xs">權證避險量較大</span>');
+      if (s.code.startsWith('00')) tags.push('<span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs">ETF 商品</span>');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="flex flex-wrap gap-1.5">${tags.join('') || '<span class="text-xs text-slate-400">一般籌碼波動</span>'}</div>
+        <div class="grid grid-cols-2 gap-2 bg-slate-950 rounded-xl p-3 border border-slate-800">
+          <div>外資：<span class="font-bold ${colorClass(s.foreign_net)}">${fmtNum(s.foreign_net)} 張</span></div>
+          <div>投信：<span class="font-bold ${colorClass(s.trust_net)}">${fmtNum(s.trust_net)} 張</span></div>
+          <div>自營自行：<span class="font-bold ${colorClass(s.dealer_self_net)}">${fmtNum(s.dealer_self_net)} 張</span></div>
+          <div>自營避險：<span class="font-bold text-slate-400">${fmtNum(s.dealer_hedge_net)} 張</span></div>
+        </div>
+        <div class="text-xs text-slate-400 leading-relaxed">
+          ${excludeHedge
+            ? '目前為「剔除自營商避險」模式，已過濾掉散戶買賣權證所引發的券商被動避險部位，只計算真正代表法人意圖的買賣超。'
+            : '目前已包含自營商避險部位，若避險張數過高，請留意可能是權證交投熱絡所致。'}
+        </div>
+      `;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function renderTable() {
       const excludeHedge = document.getElementById('exclude-hedge').checked;
+      const excludeEtf = document.getElementById('exclude-etf').checked;
       const q = document.getElementById('search-input').value.trim();
+      const sortMode = document.getElementById('sort-select').value;
+
+      let filtered = allStocks.map(s => ({
+        ...s,
+        displayTotal: excludeHedge ? s.total_no_hedge : s.total_with_hedge
+      }));
+
+      if (excludeEtf) filtered = filtered.filter(s => !s.code.startsWith('00'));
+      if (q) filtered = filtered.filter(s => s.code.includes(q) || s.name.includes(q));
+
+      if (currentCategory === 'buy') filtered = filtered.filter(s => s.displayTotal > 0);
+      else if (currentCategory === 'sell') filtered = filtered.filter(s => s.displayTotal < 0);
+      else if (currentCategory === 'sync_buy') filtered = filtered.filter(s => s.foreign_net > 0 && s.trust_net > 0);
+      else if (currentCategory === 'trust_only') filtered = filtered.filter(s => s.trust_net > 500);
+      else if (currentCategory === 'conflict') filtered = filtered.filter(s => s.foreign_net * s.trust_net < 0);
+
+      if (sortMode === 'total_desc') filtered.sort((a, b) => b.displayTotal - a.displayTotal);
+      else if (sortMode === 'total_asc') filtered.sort((a, b) => a.displayTotal - b.displayTotal);
+      else if (sortMode === 'foreign_desc') filtered.sort((a, b) => b.foreign_net - a.foreign_net);
+      else if (sortMode === 'trust_desc') filtered.sort((a, b) => b.trust_net - a.trust_net);
+
+      lastFiltered = filtered;
+      document.getElementById('result-count').textContent = filtered.length;
+
       const tbody = document.getElementById('stock-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">沒有符合目前篩選條件的個股</td></tr>`;
+        return;
+      }
 
-      const filtered = allStocks
-        .filter(s => !q || s.code.includes(q) || s.name.includes(q))
-        .map(s => ({
-          ...s,
-          displayTotal: excludeHedge ? s.total_no_hedge : s.total_with_hedge
-        }))
-        .sort((a, b) => b.displayTotal - a.displayTotal);
-
-      tbody.innerHTML = filtered.map(s => `
-        <tr class="hover:bg-slate-800/50 transition">
+      tbody.innerHTML = filtered.map((s, idx) => `
+        <tr data-idx="${idx}" class="hover:bg-slate-800/60 transition cursor-pointer">
           <td class="px-4 py-3 font-medium text-white">${s.code} <span class="text-slate-300 ml-1">${s.name}</span></td>
           <td class="px-4 py-3 text-right ${colorClass(s.foreign_net)}">${fmtNum(s.foreign_net)}</td>
           <td class="px-4 py-3 text-right ${colorClass(s.trust_net)}">${fmtNum(s.trust_net)}</td>
@@ -109,6 +270,27 @@
           <td class="px-4 py-3 text-right font-bold ${colorClass(s.displayTotal)}">${fmtNum(s.displayTotal)}</td>
         </tr>
       `).join('');
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const item = lastFiltered[Number(tr.dataset.idx)];
+          if (item) openDetailModal(item, excludeHedge);
+        });
+      });
+    }
+
+    function exportCSV() {
+      if (!lastFiltered.length) return;
+      const header = ['代號', '名稱', '外資(張)', '投信(張)', '自營自行(張)', '自營避險(張)', '有效合計(張)'];
+      const rows = lastFiltered.map(s => [
+        s.code, s.name, s.foreign_net, s.trust_net, s.dealer_self_net, s.dealer_hedge_net, s.displayTotal
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `chip_filter_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
     }
 
     async function init() {
@@ -118,6 +300,7 @@
         const data = await res.json();
 
         document.getElementById('status-text').textContent = `資料狀態：真實盤後數據（交易日：${data.trade_date}）`;
+        document.getElementById('trade-date-badge').textContent = `交易日：${data.trade_date}`;
         document.getElementById('updated-at').textContent = `最後更新：${data.updated_at}`;
 
         const close = data.taiex?.close;
@@ -135,18 +318,19 @@
 
         const fsEl = document.getElementById('foreign-spot');
         fsEl.textContent = foreignSpot !== null ? fmtNum(foreignSpot) : '--';
-        fsEl.className = `text-2xl font-bold mt-1 ${colorClass(foreignSpot)}`;
+        fsEl.className = `text-xl md:text-2xl font-bold mt-1 ${colorClass(foreignSpot)}`;
 
         const tsEl = document.getElementById('trust-spot');
         tsEl.textContent = trustSpot !== null ? fmtNum(trustSpot) : '--';
-        tsEl.className = `text-2xl font-bold mt-1 ${colorClass(trustSpot)}`;
+        tsEl.className = `text-xl md:text-2xl font-bold mt-1 ${colorClass(trustSpot)}`;
 
         const oi = data.futures_net_oi?.foreign_tx_net_oi ?? null;
         const oiEl = document.getElementById('foreign-oi');
         oiEl.textContent = oi !== null ? fmtNum(oi) : '--';
-        oiEl.className = `text-2xl font-bold mt-1 ${colorClass(oi)}`;
+        oiEl.className = `text-xl md:text-2xl font-bold mt-1 ${colorClass(oi)}`;
 
         allStocks = data.stocks || [];
+        updateSignalPanel(data);
         renderTable();
       } catch (err) {
         document.getElementById('status-text').textContent = '讀取 data.json 失敗，請確認 GitHub Actions 已成功產生 data.json';
@@ -155,8 +339,47 @@
       }
     }
 
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        });
+        btn.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition';
+        renderTable();
+      });
+    });
+
     document.getElementById('exclude-hedge').addEventListener('change', renderTable);
+    document.getElementById('exclude-etf').addEventListener('change', renderTable);
     document.getElementById('search-input').addEventListener('input', renderTable);
+    document.getElementById('sort-select').addEventListener('change', renderTable);
+    document.getElementById('export-csv').addEventListener('click', exportCSV);
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      currentCategory = 'all';
+      document.getElementById('exclude-hedge').checked = true;
+      document.getElementById('exclude-etf').checked = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'total_desc';
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.cat === 'all'
+          ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition'
+          : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+      });
+      renderTable();
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('detail-modal').classList.remove('flex');
+    });
+    document.getElementById('detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') {
+        document.getElementById('detail-modal').classList.add('hidden');
+        document.getElementById('detail-modal').classList.remove('flex');
+      }
+    });
+
     init();
   </script>
 </body>
