@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 00:47:43",
+  "updated_at": "2026-12-18 00:58:13",
   "trade_date": "2026-12-17",
   "taiex": {
     "close": 38267.23,
@@ -14,9 +14,9 @@
     "合計": 155.84
   },
   "futures_net_oi": {
-    "foreign_tx_net_oi": null,
-    "trust_tx_net_oi": null,
-    "dealer_tx_net_oi": null
+    "foreign_tx_net_oi": -101935,
+    "trust_tx_net_oi": 99776,
+    "dealer_tx_net_oi": -1155
   },
   "stocks": [
     {
