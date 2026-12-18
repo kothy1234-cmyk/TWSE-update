@@ -114,33 +114,54 @@ def fetch_twse_t86(date_str: str) -> list[dict]:
     stocks.sort(key=lambda x: x["total_no_hedge"], reverse=True)
     return stocks[:100] + stocks[-30:]
 
+import csv
+import io
+
 def fetch_taifex_tx_oi(date_str: str) -> dict:
+    """改用期交所官方 CSV 下載介面抓取台指期 (TXF) 三大法人未平倉淨口數"""
     dt = datetime.strptime(date_str, "%Y%m%d")
     query_date = dt.strftime("%Y/%m/%d")
-    url = "https://www.taifex.com.tw/cht/3/futContractsDate"
-    payload = {"queryType": "1", "doQuery": "1", "queryDate": query_date}
+    url = "https://www.taifex.com.tw/cht/3/futContractsDateDown"
+    payload = {
+        "queryStartDate": query_date,
+        "queryEndDate": query_date,
+        "commodityId": "TXF",
+    }
+    result = {"foreign_tx_net_oi": None, "trust_tx_net_oi": None, "dealer_tx_net_oi": None}
+
     try:
         resp = requests.post(url, data=payload, headers=HEADERS, timeout=20)
-        tx_section = resp.text.split("臺股期貨")
-        if len(tx_section) < 2:
-            return {"foreign_tx_net_oi": None, "trust_tx_net_oi": None, "dealer_tx_net_oi": None}
-        cells = re.findall(r"<td[^>]*>(.*?)</td>", tx_section[1][:5000], flags=re.S)
-        cleaned = [re.sub(r"<[^>]+>", "", c).replace(",", "").strip() for c in cells]
+        # 期交所 CSV 為 Big5 / cp950 編碼
+        resp.encoding = "cp950"
+        reader = csv.reader(io.StringIO(resp.text))
+        rows = list(reader)
 
-        def extract_net_oi(label: str):
-            for i, text in enumerate(cleaned):
-                if label in text and i + 11 < len(cleaned):
-                    return clean_int(cleaned[i + 11])
-            return None
+        if len(rows) < 2:
+            print(f"[TAIFEX] {query_date} CSV 無資料")
+            return result
 
-        return {
-            "foreign_tx_net_oi": extract_net_oi("外資"),
-            "trust_tx_net_oi": extract_net_oi("投信"),
-            "dealer_tx_net_oi": extract_net_oi("自營商"),
-        }
+        header = [h.strip() for h in rows[0]]
+        # 動態尋找「身份別」與「多空未平倉口數淨額」欄位索引
+        idx_identity = next((i for i, h in enumerate(header) if "身份別" in h), 2)
+        idx_net_oi = next((i for i, h in enumerate(header) if "多空未平倉口數淨額" in h), 13)
+
+        for r in rows[1:]:
+            if len(r) <= max(idx_identity, idx_net_oi):
+                continue
+            identity = r[idx_identity].strip()
+            net_oi = clean_int(r[idx_net_oi])
+            if "外資" in identity:
+                result["foreign_tx_net_oi"] = net_oi
+            elif "投信" in identity:
+                result["trust_tx_net_oi"] = net_oi
+            elif "自營商" in identity:
+                result["dealer_tx_net_oi"] = net_oi
+
+        print(f"[TAIFEX] 成功取得 {query_date}: {result}")
+        return result
     except Exception as e:
         print(f"[TAIFEX] 抓取失敗: {e}")
-        return {"foreign_tx_net_oi": None, "trust_tx_net_oi": None, "dealer_tx_net_oi": None}
+        return result
 
 def main():
     date_str, bfi_data = get_latest_trading_date_twse()
