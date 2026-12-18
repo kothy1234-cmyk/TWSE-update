@@ -1,13 +1,17 @@
 {
-  "updated_at": "2026-12-17 09:20:23",
+  "updated_at": "2026-12-18 00:38:30",
   "trade_date": "2026-12-17",
+  "taiex": {
+    "close": 38267.23,
+    "change": 1400.71
+  },
   "market_summary_billion": {
     "自營商(自行買賣)": 37.35,
     "自營商(避險)": 19.59,
-    "投信": 168.78,
+    "投信": 195.12,
     "外資及陸資(不含外資自營商)": -96.22,
     "外資自營商": 0.0,
-    "合計": 129.5
+    "合計": 155.84
   },
   "futures_net_oi": {
     "foreign_tx_net_oi": null,
@@ -106,6 +110,16 @@
       "total_no_hedge": 4350
     },
     {
+      "code": "6285",
+      "name": "啟碁",
+      "foreign_net": 2296,
+      "trust_net": 1889,
+      "dealer_self_net": -128,
+      "dealer_hedge_net": 55,
+      "total_with_hedge": 4112,
+      "total_no_hedge": 4057
+    },
+    {
       "code": "2464",
       "name": "盟立",
       "foreign_net": 4009,
@@ -156,6 +170,16 @@
       "total_no_hedge": 3112
     },
     {
+      "code": "1795",
+      "name": "美時",
+      "foreign_net": 2104,
+      "trust_net": 826,
+      "dealer_self_net": -32,
+      "dealer_hedge_net": -10,
+      "total_with_hedge": 2888,
+      "total_no_hedge": 2898
+    },
+    {
       "code": "2332",
       "name": "友訊",
       "foreign_net": 2654,
@@ -164,16 +188,6 @@
       "dealer_hedge_net": 0,
       "total_with_hedge": 2712,
       "total_no_hedge": 2712
-    },
-    {
-      "code": "6285",
-      "name": "啟碁",
-      "foreign_net": 2296,
-      "trust_net": 503,
-      "dealer_self_net": -128,
-      "dealer_hedge_net": 55,
-      "total_with_hedge": 2726,
-      "total_no_hedge": 2671
     },
     {
       "code": "5388",
@@ -244,16 +258,6 @@
       "dealer_hedge_net": 67,
       "total_with_hedge": 2163,
       "total_no_hedge": 2096
-    },
-    {
-      "code": "1795",
-      "name": "美時",
-      "foreign_net": 2104,
-      "trust_net": -3,
-      "dealer_self_net": -32,
-      "dealer_hedge_net": -10,
-      "total_with_hedge": 2059,
-      "total_no_hedge": 2069
     },
     {
       "code": "2323",
@@ -589,11 +593,11 @@
       "code": "2308",
       "name": "台達電",
       "foreign_net": 481,
-      "trust_net": 337,
+      "trust_net": 344,
       "dealer_self_net": 43,
       "dealer_hedge_net": -5,
-      "total_with_hedge": 856,
-      "total_no_hedge": 861
+      "total_with_hedge": 863,
+      "total_no_hedge": 868
     },
     {
       "code": "1711",
@@ -746,6 +750,16 @@
       "total_no_hedge": 668
     },
     {
+      "code": "6472",
+      "name": "保瑞",
+      "foreign_net": 412,
+      "trust_net": 272,
+      "dealer_self_net": -16,
+      "dealer_hedge_net": 11,
+      "total_with_hedge": 679,
+      "total_no_hedge": 668
+    },
+    {
       "code": "6834",
       "name": "天二科技",
       "foreign_net": 654,
@@ -804,6 +818,16 @@
       "dealer_hedge_net": 31,
       "total_with_hedge": 665,
       "total_no_hedge": 634
+    },
+    {
+      "code": "3005",
+      "name": "神基",
+      "foreign_net": -1570,
+      "trust_net": 2198,
+      "dealer_self_net": -3,
+      "dealer_hedge_net": -4,
+      "total_with_hedge": 621,
+      "total_no_hedge": 625
     },
     {
       "code": "7765",
@@ -874,6 +898,16 @@
       "dealer_hedge_net": -13,
       "total_with_hedge": 568,
       "total_no_hedge": 581
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "foreign_net": 386,
+      "trust_net": 142,
+      "dealer_self_net": 52,
+      "dealer_hedge_net": -35,
+      "total_with_hedge": 545,
+      "total_no_hedge": 580
     },
     {
       "code": "6112",
@@ -984,36 +1018,6 @@
       "dealer_hedge_net": -77,
       "total_with_hedge": 451,
       "total_no_hedge": 528
-    },
-    {
-      "code": "2006",
-      "name": "東和鋼鐵",
-      "foreign_net": 105,
-      "trust_net": 402,
-      "dealer_self_net": 15,
-      "dealer_hedge_net": -1,
-      "total_with_hedge": 521,
-      "total_no_hedge": 522
-    },
-    {
-      "code": "3042",
-      "name": "晶技",
-      "foreign_net": 418,
-      "trust_net": -6,
-      "dealer_self_net": 100,
-      "dealer_hedge_net": 22,
-      "total_with_hedge": 534,
-      "total_no_hedge": 512
-    },
-    {
-      "code": "3019",
-      "name": "亞光",
-      "foreign_net": 421,
-      "trust_net": 0,
-      "dealer_self_net": 80,
-      "dealer_hedge_net": -5,
-      "total_with_hedge": 496,
-      "total_no_hedge": 501
     },
     {
       "code": "2897",
