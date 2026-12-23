@@ -67,9 +67,17 @@ def fetch_taiex_close(date_str: str) -> dict:
 
 def fetch_twse_t86(date_str: str) -> list[dict]:
     url = f"https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date={date_str}&selectType=ALLBUT0999"
-    resp = requests.get(url, headers=HEADERS, timeout=20)
-    data = resp.json()
-    if data.get("stat") != "OK" or not data.get("data"):
+    data = None
+    for attempt in range(3):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=45)
+            data = resp.json()
+            break
+        except Exception as e:
+            print(f"[TWSE T86] 第 {attempt + 1} 次嘗試失敗: {e}")
+            time.sleep(5)
+    if not data:
+        print(f"[TWSE T86] {date_str} 連續 3 次抓取失敗")
         return []
 
     fields = data.get("fields", [])
