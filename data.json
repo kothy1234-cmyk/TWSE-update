@@ -1,1323 +1,1323 @@
 {
-  "updated_at": "2026-12-28 09:35:39",
-  "trade_date": "2026-12-28",
+  "updated_at": "2026-12-29 09:24:41",
+  "trade_date": "2026-12-29",
   "taiex": {
-    "close": 37870.34,
-    "change": -169.68
+    "close": 38774.44,
+    "change": 904.1
   },
   "market_summary_billion": {
-    "自營商(自行買賣)": -3.47,
-    "自營商(避險)": -2.81,
-    "投信": 17.93,
-    "外資及陸資(不含外資自營商)": 14.66,
+    "自營商(自行買賣)": 50.32,
+    "自營商(避險)": 23.11,
+    "投信": 80.55,
+    "外資及陸資(不含外資自營商)": 224.44,
     "外資自營商": 0.0,
-    "合計": 26.31
+    "合計": 378.42
   },
   "futures_net_oi": {
-    "foreign_tx_net_oi": -98632,
-    "trust_tx_net_oi": 98317,
-    "dealer_tx_net_oi": -3340
+    "foreign_tx_net_oi": -101994,
+    "trust_tx_net_oi": 101311,
+    "dealer_tx_net_oi": -4364
   },
   "stocks": [
     {
-      "code": "3036",
-      "name": "文曄",
-      "foreign_net": -6160,
-      "trust_net": 15663,
-      "dealer_self_net": -41,
-      "dealer_hedge_net": -1443,
-      "total_with_hedge": 8019,
-      "total_no_hedge": 9462
-    },
-    {
-      "code": "5388",
-      "name": "中磊",
-      "foreign_net": 5610,
-      "trust_net": 117,
-      "dealer_self_net": 29,
-      "dealer_hedge_net": 59,
-      "total_with_hedge": 5815,
-      "total_no_hedge": 5756
-    },
-    {
-      "code": "2451",
-      "name": "創見",
-      "foreign_net": -812,
-      "trust_net": 6207,
-      "dealer_self_net": 5,
-      "dealer_hedge_net": 6,
-      "total_with_hedge": 5406,
-      "total_no_hedge": 5400
-    },
-    {
-      "code": "2851",
-      "name": "中再保",
-      "foreign_net": -591,
-      "trust_net": 5387,
-      "dealer_self_net": -57,
-      "dealer_hedge_net": 12,
-      "total_with_hedge": 4751,
-      "total_no_hedge": 4739
-    },
-    {
-      "code": "8926",
-      "name": "台汽電",
-      "foreign_net": 510,
-      "trust_net": 3405,
-      "dealer_self_net": 2,
-      "dealer_hedge_net": 13,
-      "total_with_hedge": 3930,
-      "total_no_hedge": 3917
-    },
-    {
-      "code": "3481",
-      "name": "群創",
-      "foreign_net": 4253,
-      "trust_net": -191,
-      "dealer_self_net": -302,
-      "dealer_hedge_net": -218,
-      "total_with_hedge": 3542,
-      "total_no_hedge": 3760
-    },
-    {
-      "code": "4938",
-      "name": "和碩",
-      "foreign_net": -1451,
-      "trust_net": 5107,
-      "dealer_self_net": 89,
-      "dealer_hedge_net": 195,
-      "total_with_hedge": 3940,
-      "total_no_hedge": 3745
+      "code": "2303",
+      "name": "聯電",
+      "foreign_net": 19687,
+      "trust_net": -2018,
+      "dealer_self_net": 604,
+      "dealer_hedge_net": 2144,
+      "total_with_hedge": 20417,
+      "total_no_hedge": 18273
     },
     {
       "code": "2353",
       "name": "宏碁",
-      "foreign_net": -1826,
-      "trust_net": 5491,
-      "dealer_self_net": 5,
-      "dealer_hedge_net": 145,
-      "total_with_hedge": 3815,
-      "total_no_hedge": 3670
+      "foreign_net": -1592,
+      "trust_net": 17999,
+      "dealer_self_net": -201,
+      "dealer_hedge_net": 477,
+      "total_with_hedge": 16683,
+      "total_no_hedge": 16206
     },
     {
-      "code": "2409",
-      "name": "友達",
-      "foreign_net": 3496,
-      "trust_net": -214,
-      "dealer_self_net": 324,
-      "dealer_hedge_net": -330,
-      "total_with_hedge": 3276,
-      "total_no_hedge": 3606
-    },
-    {
-      "code": "3702",
-      "name": "大聯大",
-      "foreign_net": -13829,
-      "trust_net": 17812,
-      "dealer_self_net": -444,
-      "dealer_hedge_net": -1122,
-      "total_with_hedge": 2417,
-      "total_no_hedge": 3539
-    },
-    {
-      "code": "1802",
-      "name": "台玻",
-      "foreign_net": 2299,
-      "trust_net": 709,
-      "dealer_self_net": 60,
-      "dealer_hedge_net": 98,
-      "total_with_hedge": 3166,
-      "total_no_hedge": 3068
-    },
-    {
-      "code": "2376",
-      "name": "技嘉",
-      "foreign_net": -3796,
-      "trust_net": 6916,
-      "dealer_self_net": -54,
-      "dealer_hedge_net": 6,
-      "total_with_hedge": 3072,
-      "total_no_hedge": 3066
-    },
-    {
-      "code": "2548",
-      "name": "華固",
-      "foreign_net": -1080,
-      "trust_net": 3930,
-      "dealer_self_net": -29,
-      "dealer_hedge_net": -159,
-      "total_with_hedge": 2662,
-      "total_no_hedge": 2821
-    },
-    {
-      "code": "3704",
-      "name": "合勤控",
-      "foreign_net": 2121,
-      "trust_net": 2,
-      "dealer_self_net": -6,
-      "dealer_hedge_net": -45,
-      "total_with_hedge": 2072,
-      "total_no_hedge": 2117
-    },
-    {
-      "code": "2327",
-      "name": "國巨*",
-      "foreign_net": 2315,
-      "trust_net": -307,
-      "dealer_self_net": 50,
-      "dealer_hedge_net": 213,
-      "total_with_hedge": 2271,
-      "total_no_hedge": 2058
-    },
-    {
-      "code": "2464",
-      "name": "盟立",
-      "foreign_net": 1262,
-      "trust_net": 724,
-      "dealer_self_net": 7,
-      "dealer_hedge_net": 43,
-      "total_with_hedge": 2036,
-      "total_no_hedge": 1993
-    },
-    {
-      "code": "2344",
-      "name": "華邦電",
-      "foreign_net": 1683,
-      "trust_net": 26,
-      "dealer_self_net": 139,
-      "dealer_hedge_net": 1035,
-      "total_with_hedge": 2883,
-      "total_no_hedge": 1848
-    },
-    {
-      "code": "1229",
-      "name": "聯華",
-      "foreign_net": -1779,
-      "trust_net": 3532,
-      "dealer_self_net": -31,
-      "dealer_hedge_net": -100,
-      "total_with_hedge": 1622,
-      "total_no_hedge": 1722
-    },
-    {
-      "code": "3037",
-      "name": "欣興",
-      "foreign_net": 627,
-      "trust_net": 1065,
-      "dealer_self_net": -30,
-      "dealer_hedge_net": -10,
-      "total_with_hedge": 1652,
-      "total_no_hedge": 1662
-    },
-    {
-      "code": "2006",
-      "name": "東和鋼鐵",
-      "foreign_net": 1166,
-      "trust_net": 330,
-      "dealer_self_net": 36,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 1532,
-      "total_no_hedge": 1532
-    },
-    {
-      "code": "2481",
-      "name": "強茂",
-      "foreign_net": 1617,
-      "trust_net": -108,
-      "dealer_self_net": 12,
-      "dealer_hedge_net": 59,
-      "total_with_hedge": 1580,
-      "total_no_hedge": 1521
-    },
-    {
-      "code": "2382",
-      "name": "廣達",
-      "foreign_net": -1227,
-      "trust_net": 2726,
-      "dealer_self_net": 21,
-      "dealer_hedge_net": 95,
-      "total_with_hedge": 1615,
-      "total_no_hedge": 1520
-    },
-    {
-      "code": "2316",
-      "name": "楠梓電",
-      "foreign_net": -405,
-      "trust_net": 1850,
-      "dealer_self_net": -11,
-      "dealer_hedge_net": -6,
-      "total_with_hedge": 1428,
-      "total_no_hedge": 1434
-    },
-    {
-      "code": "3005",
-      "name": "神基",
-      "foreign_net": -1211,
-      "trust_net": 2578,
-      "dealer_self_net": 56,
-      "dealer_hedge_net": 16,
-      "total_with_hedge": 1439,
-      "total_no_hedge": 1423
-    },
-    {
-      "code": "9933",
-      "name": "中鼎",
-      "foreign_net": 953,
-      "trust_net": 0,
-      "dealer_self_net": 224,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 1177,
-      "total_no_hedge": 1177
-    },
-    {
-      "code": "3189",
-      "name": "景碩",
-      "foreign_net": 1058,
-      "trust_net": 52,
-      "dealer_self_net": 18,
-      "dealer_hedge_net": -43,
-      "total_with_hedge": 1085,
-      "total_no_hedge": 1128
-    },
-    {
-      "code": "6213",
-      "name": "聯茂",
-      "foreign_net": 1618,
-      "trust_net": -439,
-      "dealer_self_net": -64,
-      "dealer_hedge_net": 3,
-      "total_with_hedge": 1118,
-      "total_no_hedge": 1115
-    },
-    {
-      "code": "2408",
-      "name": "南亞科",
-      "foreign_net": 1107,
-      "trust_net": -64,
-      "dealer_self_net": 7,
-      "dealer_hedge_net": 74,
-      "total_with_hedge": 1124,
-      "total_no_hedge": 1050
-    },
-    {
-      "code": "6116",
-      "name": "彩晶",
-      "foreign_net": 922,
-      "trust_net": 0,
-      "dealer_self_net": 30,
-      "dealer_hedge_net": 200,
-      "total_with_hedge": 1152,
-      "total_no_hedge": 952
-    },
-    {
-      "code": "2368",
-      "name": "金像電",
-      "foreign_net": 1023,
-      "trust_net": -73,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 225,
-      "total_with_hedge": 1175,
-      "total_no_hedge": 950
-    },
-    {
-      "code": "2332",
-      "name": "友訊",
-      "foreign_net": 843,
-      "trust_net": 0,
-      "dealer_self_net": 106,
-      "dealer_hedge_net": -1,
-      "total_with_hedge": 948,
-      "total_no_hedge": 949
-    },
-    {
-      "code": "6770",
-      "name": "力積電",
-      "foreign_net": 702,
-      "trust_net": -170,
-      "dealer_self_net": 409,
-      "dealer_hedge_net": 1213,
-      "total_with_hedge": 2154,
-      "total_no_hedge": 941
-    },
-    {
-      "code": "2356",
-      "name": "英業達",
-      "foreign_net": -6757,
-      "trust_net": 7691,
-      "dealer_self_net": 6,
-      "dealer_hedge_net": 171,
-      "total_with_hedge": 1111,
-      "total_no_hedge": 940
-    },
-    {
-      "code": "2385",
-      "name": "群光",
-      "foreign_net": -70,
-      "trust_net": 925,
-      "dealer_self_net": 56,
-      "dealer_hedge_net": 84,
-      "total_with_hedge": 995,
-      "total_no_hedge": 911
-    },
-    {
-      "code": "2492",
-      "name": "華新科",
-      "foreign_net": 770,
-      "trust_net": 0,
-      "dealer_self_net": 17,
-      "dealer_hedge_net": -70,
-      "total_with_hedge": 717,
-      "total_no_hedge": 787
-    },
-    {
-      "code": "3605",
-      "name": "宏致",
-      "foreign_net": 1046,
-      "trust_net": 0,
-      "dealer_self_net": -311,
-      "dealer_hedge_net": -59,
-      "total_with_hedge": 676,
-      "total_no_hedge": 735
-    },
-    {
-      "code": "2367",
-      "name": "燿華",
-      "foreign_net": 678,
-      "trust_net": 0,
-      "dealer_self_net": 19,
-      "dealer_hedge_net": 12,
-      "total_with_hedge": 709,
-      "total_no_hedge": 697
-    },
-    {
-      "code": "4906",
-      "name": "正文",
-      "foreign_net": 662,
-      "trust_net": 1,
-      "dealer_self_net": 29,
-      "dealer_hedge_net": -33,
-      "total_with_hedge": 659,
-      "total_no_hedge": 692
-    },
-    {
-      "code": "3029",
-      "name": "零壹",
-      "foreign_net": 710,
-      "trust_net": -46,
-      "dealer_self_net": 11,
-      "dealer_hedge_net": -130,
-      "total_with_hedge": 545,
-      "total_no_hedge": 675
-    },
-    {
-      "code": "3051",
-      "name": "力特",
-      "foreign_net": 675,
-      "trust_net": 0,
-      "dealer_self_net": -5,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 670,
-      "total_no_hedge": 670
-    },
-    {
-      "code": "6214",
-      "name": "精誠",
-      "foreign_net": 724,
-      "trust_net": -74,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": -55,
-      "total_with_hedge": 595,
-      "total_no_hedge": 650
-    },
-    {
-      "code": "2455",
-      "name": "全新",
-      "foreign_net": 1543,
-      "trust_net": -916,
-      "dealer_self_net": 19,
-      "dealer_hedge_net": 193,
-      "total_with_hedge": 839,
-      "total_no_hedge": 646
-    },
-    {
-      "code": "8046",
-      "name": "南電",
-      "foreign_net": 977,
-      "trust_net": -371,
-      "dealer_self_net": 24,
-      "dealer_hedge_net": 39,
-      "total_with_hedge": 669,
-      "total_no_hedge": 630
-    },
-    {
-      "code": "2504",
-      "name": "國產",
-      "foreign_net": 625,
-      "trust_net": -29,
-      "dealer_self_net": 9,
-      "dealer_hedge_net": 1,
-      "total_with_hedge": 606,
-      "total_no_hedge": 605
-    },
-    {
-      "code": "4958",
-      "name": "臻鼎-KY",
-      "foreign_net": 637,
-      "trust_net": -53,
-      "dealer_self_net": 11,
-      "dealer_hedge_net": -37,
-      "total_with_hedge": 558,
-      "total_no_hedge": 595
-    },
-    {
-      "code": "2383",
-      "name": "台光電",
-      "foreign_net": 690,
-      "trust_net": -93,
-      "dealer_self_net": -3,
-      "dealer_hedge_net": 34,
-      "total_with_hedge": 628,
-      "total_no_hedge": 594
-    },
-    {
-      "code": "1326",
-      "name": "台化",
-      "foreign_net": 475,
-      "trust_net": 0,
-      "dealer_self_net": 102,
-      "dealer_hedge_net": -7,
-      "total_with_hedge": 570,
-      "total_no_hedge": 577
-    },
-    {
-      "code": "2485",
-      "name": "兆赫",
-      "foreign_net": 541,
-      "trust_net": 0,
-      "dealer_self_net": 33,
-      "dealer_hedge_net": 86,
-      "total_with_hedge": 660,
-      "total_no_hedge": 574
-    },
-    {
-      "code": "3596",
-      "name": "智易",
-      "foreign_net": -245,
-      "trust_net": 854,
-      "dealer_self_net": -69,
-      "dealer_hedge_net": 9,
-      "total_with_hedge": 549,
-      "total_no_hedge": 540
-    },
-    {
-      "code": "6443",
-      "name": "元晶",
-      "foreign_net": 532,
-      "trust_net": 0,
-      "dealer_self_net": -2,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 530,
-      "total_no_hedge": 530
-    },
-    {
-      "code": "3673",
-      "name": "TPK-KY",
-      "foreign_net": 516,
-      "trust_net": 0,
-      "dealer_self_net": 14,
-      "dealer_hedge_net": -4,
-      "total_with_hedge": 526,
-      "total_no_hedge": 530
-    },
-    {
-      "code": "2395",
-      "name": "研華",
-      "foreign_net": -298,
-      "trust_net": 829,
-      "dealer_self_net": -13,
-      "dealer_hedge_net": 3,
-      "total_with_hedge": 521,
-      "total_no_hedge": 518
-    },
-    {
-      "code": "3090",
-      "name": "日電貿",
-      "foreign_net": -736,
-      "trust_net": 1223,
-      "dealer_self_net": 2,
-      "dealer_hedge_net": 29,
-      "total_with_hedge": 518,
-      "total_no_hedge": 489
-    },
-    {
-      "code": "3044",
-      "name": "健鼎",
-      "foreign_net": 1209,
-      "trust_net": -755,
-      "dealer_self_net": 25,
-      "dealer_hedge_net": 24,
-      "total_with_hedge": 503,
-      "total_no_hedge": 479
-    },
-    {
-      "code": "2471",
-      "name": "資通",
-      "foreign_net": 470,
-      "trust_net": 0,
-      "dealer_self_net": -2,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 468,
-      "total_no_hedge": 468
-    },
-    {
-      "code": "2609",
-      "name": "陽明",
-      "foreign_net": -2922,
-      "trust_net": 3459,
-      "dealer_self_net": -69,
-      "dealer_hedge_net": -23,
-      "total_with_hedge": 445,
-      "total_no_hedge": 468
+      "code": "3481",
+      "name": "群創",
+      "foreign_net": 11685,
+      "trust_net": 4,
+      "dealer_self_net": 2269,
+      "dealer_hedge_net": 1440,
+      "total_with_hedge": 15398,
+      "total_no_hedge": 13958
     },
     {
       "code": "2317",
       "name": "鴻海",
-      "foreign_net": 2318,
-      "trust_net": -1898,
-      "dealer_self_net": 43,
-      "dealer_hedge_net": 211,
-      "total_with_hedge": 674,
-      "total_no_hedge": 463
+      "foreign_net": 11737,
+      "trust_net": 1190,
+      "dealer_self_net": 217,
+      "dealer_hedge_net": 893,
+      "total_with_hedge": 14037,
+      "total_no_hedge": 13144
     },
     {
-      "code": "6753",
-      "name": "龍德造船",
-      "foreign_net": -58,
-      "trust_net": 510,
-      "dealer_self_net": -2,
-      "dealer_hedge_net": 11,
-      "total_with_hedge": 461,
-      "total_no_hedge": 450
-    },
-    {
-      "code": "4919",
-      "name": "新唐",
-      "foreign_net": 425,
+      "code": "2409",
+      "name": "友達",
+      "foreign_net": 9944,
       "trust_net": 3,
-      "dealer_self_net": 8,
-      "dealer_hedge_net": -90,
-      "total_with_hedge": 346,
-      "total_no_hedge": 436
+      "dealer_self_net": 859,
+      "dealer_hedge_net": 659,
+      "total_with_hedge": 11465,
+      "total_no_hedge": 10806
     },
     {
-      "code": "8422",
-      "name": "可寧衛*",
-      "foreign_net": 1169,
-      "trust_net": -740,
-      "dealer_self_net": 2,
-      "dealer_hedge_net": -12,
-      "total_with_hedge": 419,
-      "total_no_hedge": 431
+      "code": "6770",
+      "name": "力積電",
+      "foreign_net": 9357,
+      "trust_net": -225,
+      "dealer_self_net": 670,
+      "dealer_hedge_net": 2963,
+      "total_with_hedge": 12765,
+      "total_no_hedge": 9802
     },
     {
-      "code": "2023",
-      "name": "燁輝",
-      "foreign_net": 358,
-      "trust_net": 0,
-      "dealer_self_net": 40,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 398,
-      "total_no_hedge": 398
-    },
-    {
-      "code": "1709",
-      "name": "和益",
-      "foreign_net": 385,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 385,
-      "total_no_hedge": 385
-    },
-    {
-      "code": "2397",
-      "name": "友通",
-      "foreign_net": 380,
-      "trust_net": 1,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 381,
-      "total_no_hedge": 381
-    },
-    {
-      "code": "2501",
-      "name": "國建",
-      "foreign_net": -1497,
-      "trust_net": 1969,
-      "dealer_self_net": -95,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 377,
-      "total_no_hedge": 377
-    },
-    {
-      "code": "2374",
-      "name": "佳能",
-      "foreign_net": 410,
-      "trust_net": 0,
-      "dealer_self_net": -34,
-      "dealer_hedge_net": 73,
-      "total_with_hedge": 449,
-      "total_no_hedge": 376
-    },
-    {
-      "code": "1477",
-      "name": "聚陽",
-      "foreign_net": 206,
-      "trust_net": 99,
-      "dealer_self_net": 64,
-      "dealer_hedge_net": 3,
-      "total_with_hedge": 372,
-      "total_no_hedge": 369
-    },
-    {
-      "code": "2426",
-      "name": "鼎元",
-      "foreign_net": 418,
-      "trust_net": 0,
-      "dealer_self_net": -55,
-      "dealer_hedge_net": -3,
-      "total_with_hedge": 360,
-      "total_no_hedge": 363
-    },
-    {
-      "code": "7765",
-      "name": "中華資安",
-      "foreign_net": 377,
-      "trust_net": 0,
-      "dealer_self_net": -24,
-      "dealer_hedge_net": 15,
-      "total_with_hedge": 368,
-      "total_no_hedge": 353
-    },
-    {
-      "code": "2535",
-      "name": "達欣工",
-      "foreign_net": 329,
-      "trust_net": 0,
-      "dealer_self_net": 18,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 347,
-      "total_no_hedge": 347
-    },
-    {
-      "code": "1402",
-      "name": "遠東新",
-      "foreign_net": -49,
-      "trust_net": 371,
-      "dealer_self_net": 8,
-      "dealer_hedge_net": -2,
-      "total_with_hedge": 328,
-      "total_no_hedge": 330
-    },
-    {
-      "code": "6994",
-      "name": "富威電力",
-      "foreign_net": 325,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 325,
-      "total_no_hedge": 325
-    },
-    {
-      "code": "2489",
-      "name": "瑞軒",
-      "foreign_net": 323,
-      "trust_net": 0,
-      "dealer_self_net": -4,
-      "dealer_hedge_net": -1,
-      "total_with_hedge": 318,
-      "total_no_hedge": 319
-    },
-    {
-      "code": "6672",
-      "name": "騰輝電子-KY",
-      "foreign_net": 317,
-      "trust_net": 0,
-      "dealer_self_net": -1,
-      "dealer_hedge_net": -7,
-      "total_with_hedge": 309,
-      "total_no_hedge": 316
-    },
-    {
-      "code": "3026",
-      "name": "禾伸堂",
-      "foreign_net": 312,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": -1,
-      "total_with_hedge": 311,
-      "total_no_hedge": 312
-    },
-    {
-      "code": "1304",
-      "name": "台聚",
-      "foreign_net": 252,
-      "trust_net": 0,
-      "dealer_self_net": 54,
-      "dealer_hedge_net": -1,
-      "total_with_hedge": 305,
-      "total_no_hedge": 306
-    },
-    {
-      "code": "2033",
-      "name": "佳大",
-      "foreign_net": 296,
-      "trust_net": 0,
-      "dealer_self_net": 8,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 304,
-      "total_no_hedge": 304
-    },
-    {
-      "code": "3450",
-      "name": "聯鈞",
-      "foreign_net": 306,
-      "trust_net": 0,
-      "dealer_self_net": -3,
-      "dealer_hedge_net": 8,
-      "total_with_hedge": 311,
-      "total_no_hedge": 303
-    },
-    {
-      "code": "5203",
-      "name": "訊連",
-      "foreign_net": 305,
-      "trust_net": 0,
-      "dealer_self_net": -3,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 302,
-      "total_no_hedge": 302
-    },
-    {
-      "code": "6139",
-      "name": "亞翔",
-      "foreign_net": 286,
-      "trust_net": 42,
-      "dealer_self_net": -33,
-      "dealer_hedge_net": 20,
-      "total_with_hedge": 315,
-      "total_no_hedge": 295
-    },
-    {
-      "code": "2413",
-      "name": "環科",
-      "foreign_net": 282,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 282,
-      "total_no_hedge": 282
-    },
-    {
-      "code": "8028",
-      "name": "昇陽半導體",
-      "foreign_net": 279,
-      "trust_net": 0,
-      "dealer_self_net": 3,
-      "dealer_hedge_net": -6,
-      "total_with_hedge": 276,
-      "total_no_hedge": 282
-    },
-    {
-      "code": "5258",
-      "name": "虹堡",
-      "foreign_net": 276,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 276,
-      "total_no_hedge": 276
-    },
-    {
-      "code": "2312",
-      "name": "金寶",
-      "foreign_net": 297,
-      "trust_net": -26,
-      "dealer_self_net": 4,
-      "dealer_hedge_net": -4,
-      "total_with_hedge": 271,
-      "total_no_hedge": 275
-    },
-    {
-      "code": "6706",
-      "name": "惠特",
-      "foreign_net": 273,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 12,
-      "total_with_hedge": 285,
-      "total_no_hedge": 273
-    },
-    {
-      "code": "3167",
-      "name": "大量",
-      "foreign_net": 422,
-      "trust_net": -155,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": -1,
-      "total_with_hedge": 266,
-      "total_no_hedge": 267
-    },
-    {
-      "code": "3661",
-      "name": "世芯-KY",
-      "foreign_net": 423,
-      "trust_net": -145,
-      "dealer_self_net": -13,
-      "dealer_hedge_net": -69,
-      "total_with_hedge": 196,
-      "total_no_hedge": 265
-    },
-    {
-      "code": "6277",
-      "name": "宏正",
-      "foreign_net": 153,
-      "trust_net": 110,
-      "dealer_self_net": -1,
-      "dealer_hedge_net": 1,
-      "total_with_hedge": 263,
-      "total_no_hedge": 262
-    },
-    {
-      "code": "4989",
-      "name": "榮科",
-      "foreign_net": 262,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 262,
-      "total_no_hedge": 262
-    },
-    {
-      "code": "2405",
-      "name": "輔信",
-      "foreign_net": 259,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 259,
-      "total_no_hedge": 259
-    },
-    {
-      "code": "1560",
-      "name": "中砂",
-      "foreign_net": 254,
-      "trust_net": 0,
-      "dealer_self_net": 2,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 256,
-      "total_no_hedge": 256
-    },
-    {
-      "code": "2480",
-      "name": "敦陽科",
-      "foreign_net": 271,
-      "trust_net": -4,
-      "dealer_self_net": -14,
-      "dealer_hedge_net": -4,
-      "total_with_hedge": 249,
-      "total_no_hedge": 253
-    },
-    {
-      "code": "2615",
-      "name": "萬海",
-      "foreign_net": 259,
-      "trust_net": -6,
-      "dealer_self_net": -4,
-      "dealer_hedge_net": 13,
-      "total_with_hedge": 262,
-      "total_no_hedge": 249
-    },
-    {
-      "code": "2328",
-      "name": "廣宇",
-      "foreign_net": 316,
-      "trust_net": 0,
-      "dealer_self_net": -69,
-      "dealer_hedge_net": -16,
-      "total_with_hedge": 231,
-      "total_no_hedge": 247
-    },
-    {
-      "code": "2357",
-      "name": "華碩",
-      "foreign_net": -468,
-      "trust_net": 715,
-      "dealer_self_net": -1,
-      "dealer_hedge_net": 41,
-      "total_with_hedge": 287,
-      "total_no_hedge": 246
-    },
-    {
-      "code": "9934",
-      "name": "成霖",
-      "foreign_net": -52,
-      "trust_net": 300,
-      "dealer_self_net": -2,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 246,
-      "total_no_hedge": 246
-    },
-    {
-      "code": "2466",
-      "name": "冠西電",
-      "foreign_net": 244,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 3,
-      "total_with_hedge": 247,
-      "total_no_hedge": 244
-    },
-    {
-      "code": "6183",
-      "name": "關貿",
-      "foreign_net": 242,
-      "trust_net": 1,
-      "dealer_self_net": 1,
-      "dealer_hedge_net": 2,
-      "total_with_hedge": 246,
-      "total_no_hedge": 244
-    },
-    {
-      "code": "1722",
-      "name": "台肥",
-      "foreign_net": 243,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 0,
-      "total_with_hedge": 243,
-      "total_no_hedge": 243
-    },
-    {
-      "code": "7823",
-      "name": "奧義賽博-KY創",
-      "foreign_net": 239,
-      "trust_net": 0,
-      "dealer_self_net": 3,
-      "dealer_hedge_net": -66,
-      "total_with_hedge": 176,
-      "total_no_hedge": 242
-    },
-    {
-      "code": "8039",
-      "name": "台虹",
-      "foreign_net": 213,
-      "trust_net": -1,
-      "dealer_self_net": 26,
-      "dealer_hedge_net": 23,
-      "total_with_hedge": 261,
-      "total_no_hedge": 238
-    },
-    {
-      "code": "0052",
-      "name": "富邦科技",
-      "foreign_net": -2017,
-      "trust_net": 0,
-      "dealer_self_net": 224,
-      "dealer_hedge_net": 1814,
-      "total_with_hedge": 21,
-      "total_no_hedge": -1793
-    },
-    {
-      "code": "2897",
-      "name": "王道銀行",
-      "foreign_net": -1786,
-      "trust_net": 0,
-      "dealer_self_net": -32,
-      "dealer_hedge_net": -5,
-      "total_with_hedge": -1823,
-      "total_no_hedge": -1818
-    },
-    {
-      "code": "2412",
-      "name": "中華電",
-      "foreign_net": 777,
-      "trust_net": -3097,
-      "dealer_self_net": 414,
-      "dealer_hedge_net": 70,
-      "total_with_hedge": -1836,
-      "total_no_hedge": -1906
-    },
-    {
-      "code": "1605",
-      "name": "華新",
-      "foreign_net": -1968,
-      "trust_net": -9,
-      "dealer_self_net": 8,
-      "dealer_hedge_net": 34,
-      "total_with_hedge": -1935,
-      "total_no_hedge": -1969
-    },
-    {
-      "code": "2002",
-      "name": "中鋼",
-      "foreign_net": -1986,
-      "trust_net": -18,
-      "dealer_self_net": 25,
-      "dealer_hedge_net": 51,
-      "total_with_hedge": -1928,
-      "total_no_hedge": -1979
-    },
-    {
-      "code": "2542",
-      "name": "興富發",
-      "foreign_net": -2266,
-      "trust_net": 234,
-      "dealer_self_net": 20,
-      "dealer_hedge_net": 76,
-      "total_with_hedge": -1936,
-      "total_no_hedge": -2012
-    },
-    {
-      "code": "4915",
-      "name": "致伸",
-      "foreign_net": 7211,
-      "trust_net": -9309,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": 5,
-      "total_with_hedge": -2093,
-      "total_no_hedge": -2098
-    },
-    {
-      "code": "6919",
-      "name": "康霈*",
-      "foreign_net": -2213,
-      "trust_net": 0,
-      "dealer_self_net": 0,
-      "dealer_hedge_net": -30,
-      "total_with_hedge": -2243,
-      "total_no_hedge": -2213
-    },
-    {
-      "code": "2388",
-      "name": "威盛",
-      "foreign_net": -2363,
-      "trust_net": 0,
-      "dealer_self_net": -30,
-      "dealer_hedge_net": -19,
-      "total_with_hedge": -2412,
-      "total_no_hedge": -2393
-    },
-    {
-      "code": "2881",
-      "name": "富邦金",
-      "foreign_net": 9946,
-      "trust_net": -12450,
-      "dealer_self_net": 22,
-      "dealer_hedge_net": 113,
-      "total_with_hedge": -2369,
-      "total_no_hedge": -2482
-    },
-    {
-      "code": "5880",
-      "name": "合庫金",
-      "foreign_net": -2599,
-      "trust_net": 48,
-      "dealer_self_net": 18,
-      "dealer_hedge_net": 90,
-      "total_with_hedge": -2443,
-      "total_no_hedge": -2533
-    },
-    {
-      "code": "2365",
-      "name": "昆盈",
-      "foreign_net": -2834,
-      "trust_net": 0,
-      "dealer_self_net": -14,
-      "dealer_hedge_net": 2,
-      "total_with_hedge": -2846,
-      "total_no_hedge": -2848
+      "code": "2344",
+      "name": "華邦電",
+      "foreign_net": 9708,
+      "trust_net": -1462,
+      "dealer_self_net": 869,
+      "dealer_hedge_net": 1942,
+      "total_with_hedge": 11057,
+      "total_no_hedge": 9115
     },
     {
       "code": "0050",
       "name": "元大台灣50",
-      "foreign_net": -4583,
-      "trust_net": 1800,
-      "dealer_self_net": -98,
-      "dealer_hedge_net": -8872,
-      "total_with_hedge": -11753,
-      "total_no_hedge": -2881
+      "foreign_net": -21,
+      "trust_net": 2200,
+      "dealer_self_net": 5922,
+      "dealer_hedge_net": 28926,
+      "total_with_hedge": 37027,
+      "total_no_hedge": 8101
     },
     {
-      "code": "3711",
-      "name": "日月光投控",
-      "foreign_net": -3714,
-      "trust_net": 732,
-      "dealer_self_net": -19,
-      "dealer_hedge_net": 2,
-      "total_with_hedge": -2999,
-      "total_no_hedge": -3001
+      "code": "2408",
+      "name": "南亞科",
+      "foreign_net": 6345,
+      "trust_net": 97,
+      "dealer_self_net": 838,
+      "dealer_hedge_net": 264,
+      "total_with_hedge": 7544,
+      "total_no_hedge": 7280
     },
     {
-      "code": "2618",
-      "name": "長榮航",
-      "foreign_net": 13979,
-      "trust_net": -17598,
-      "dealer_self_net": 67,
-      "dealer_hedge_net": 170,
-      "total_with_hedge": -3382,
-      "total_no_hedge": -3552
-    },
-    {
-      "code": "2884",
-      "name": "玉山金",
-      "foreign_net": -3531,
-      "trust_net": -255,
-      "dealer_self_net": 14,
-      "dealer_hedge_net": 355,
-      "total_with_hedge": -3417,
-      "total_no_hedge": -3772
-    },
-    {
-      "code": "2892",
-      "name": "第一金",
-      "foreign_net": -1709,
-      "trust_net": -2108,
+      "code": "2313",
+      "name": "華通",
+      "foreign_net": 3489,
+      "trust_net": 3366,
       "dealer_self_net": -1,
-      "dealer_hedge_net": 125,
-      "total_with_hedge": -3693,
-      "total_no_hedge": -3818
+      "dealer_hedge_net": 1505,
+      "total_with_hedge": 8359,
+      "total_no_hedge": 6854
     },
     {
-      "code": "0056",
-      "name": "元大高股息",
-      "foreign_net": -5153,
-      "trust_net": 805,
-      "dealer_self_net": -29,
-      "dealer_hedge_net": -13960,
-      "total_with_hedge": -18337,
-      "total_no_hedge": -4377
+      "code": "4540",
+      "name": "全球傳動",
+      "foreign_net": 6179,
+      "trust_net": 0,
+      "dealer_self_net": -10,
+      "dealer_hedge_net": -11,
+      "total_with_hedge": 6158,
+      "total_no_hedge": 6169
+    },
+    {
+      "code": "2301",
+      "name": "光寶科",
+      "foreign_net": -1446,
+      "trust_net": 6433,
+      "dealer_self_net": 93,
+      "dealer_hedge_net": 379,
+      "total_with_hedge": 5459,
+      "total_no_hedge": 5080
     },
     {
       "code": "6505",
       "name": "台塑化",
-      "foreign_net": -4331,
-      "trust_net": -72,
-      "dealer_self_net": -17,
-      "dealer_hedge_net": 71,
-      "total_with_hedge": -4349,
-      "total_no_hedge": -4420
+      "foreign_net": 2714,
+      "trust_net": 2013,
+      "dealer_self_net": 33,
+      "dealer_hedge_net": 253,
+      "total_with_hedge": 5013,
+      "total_no_hedge": 4760
+    },
+    {
+      "code": "9105",
+      "name": "泰金寶-DR",
+      "foreign_net": 4742,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 4742,
+      "total_no_hedge": 4742
+    },
+    {
+      "code": "2337",
+      "name": "旺宏",
+      "foreign_net": 3908,
+      "trust_net": 2,
+      "dealer_self_net": 556,
+      "dealer_hedge_net": 466,
+      "total_with_hedge": 4932,
+      "total_no_hedge": 4466
+    },
+    {
+      "code": "5388",
+      "name": "中磊",
+      "foreign_net": 4434,
+      "trust_net": 34,
+      "dealer_self_net": -203,
+      "dealer_hedge_net": 162,
+      "total_with_hedge": 4427,
+      "total_no_hedge": 4265
+    },
+    {
+      "code": "4938",
+      "name": "和碩",
+      "foreign_net": -1768,
+      "trust_net": 6009,
+      "dealer_self_net": -47,
+      "dealer_hedge_net": 102,
+      "total_with_hedge": 4296,
+      "total_no_hedge": 4194
+    },
+    {
+      "code": "2327",
+      "name": "國巨*",
+      "foreign_net": 5617,
+      "trust_net": -2140,
+      "dealer_self_net": 155,
+      "dealer_hedge_net": 511,
+      "total_with_hedge": 4143,
+      "total_no_hedge": 3632
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "foreign_net": 5770,
+      "trust_net": -2291,
+      "dealer_self_net": 85,
+      "dealer_hedge_net": 421,
+      "total_with_hedge": 3985,
+      "total_no_hedge": 3564
+    },
+    {
+      "code": "1326",
+      "name": "台化",
+      "foreign_net": 3221,
+      "trust_net": 12,
+      "dealer_self_net": 268,
+      "dealer_hedge_net": 626,
+      "total_with_hedge": 4127,
+      "total_no_hedge": 3501
+    },
+    {
+      "code": "1301",
+      "name": "台塑",
+      "foreign_net": 2927,
+      "trust_net": 29,
+      "dealer_self_net": 395,
+      "dealer_hedge_net": 376,
+      "total_with_hedge": 3727,
+      "total_no_hedge": 3351
+    },
+    {
+      "code": "2449",
+      "name": "京元電子",
+      "foreign_net": 2606,
+      "trust_net": 429,
+      "dealer_self_net": 243,
+      "dealer_hedge_net": 627,
+      "total_with_hedge": 3905,
+      "total_no_hedge": 3278
+    },
+    {
+      "code": "2609",
+      "name": "陽明",
+      "foreign_net": -74,
+      "trust_net": 3250,
+      "dealer_self_net": 2,
+      "dealer_hedge_net": 112,
+      "total_with_hedge": 3290,
+      "total_no_hedge": 3178
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "foreign_net": 3095,
+      "trust_net": -63,
+      "dealer_self_net": 16,
+      "dealer_hedge_net": 174,
+      "total_with_hedge": 3222,
+      "total_no_hedge": 3048
+    },
+    {
+      "code": "3036",
+      "name": "文曄",
+      "foreign_net": -1086,
+      "trust_net": 4015,
+      "dealer_self_net": 3,
+      "dealer_hedge_net": -924,
+      "total_with_hedge": 2008,
+      "total_no_hedge": 2932
+    },
+    {
+      "code": "1802",
+      "name": "台玻",
+      "foreign_net": 2730,
+      "trust_net": 10,
+      "dealer_self_net": 57,
+      "dealer_hedge_net": 2146,
+      "total_with_hedge": 4943,
+      "total_no_hedge": 2797
+    },
+    {
+      "code": "2885",
+      "name": "元大金",
+      "foreign_net": 3042,
+      "trust_net": -370,
+      "dealer_self_net": 92,
+      "dealer_hedge_net": 282,
+      "total_with_hedge": 3046,
+      "total_no_hedge": 2764
+    },
+    {
+      "code": "0056",
+      "name": "元大高股息",
+      "foreign_net": 2333,
+      "trust_net": 220,
+      "dealer_self_net": 132,
+      "dealer_hedge_net": -301,
+      "total_with_hedge": 2384,
+      "total_no_hedge": 2685
+    },
+    {
+      "code": "1605",
+      "name": "華新",
+      "foreign_net": 2267,
+      "trust_net": 0,
+      "dealer_self_net": 201,
+      "dealer_hedge_net": 492,
+      "total_with_hedge": 2960,
+      "total_no_hedge": 2468
+    },
+    {
+      "code": "3005",
+      "name": "神基",
+      "foreign_net": -233,
+      "trust_net": 2646,
+      "dealer_self_net": -14,
+      "dealer_hedge_net": 46,
+      "total_with_hedge": 2445,
+      "total_no_hedge": 2399
+    },
+    {
+      "code": "2451",
+      "name": "創見",
+      "foreign_net": 548,
+      "trust_net": 1683,
+      "dealer_self_net": -8,
+      "dealer_hedge_net": 26,
+      "total_with_hedge": 2249,
+      "total_no_hedge": 2223
+    },
+    {
+      "code": "2634",
+      "name": "漢翔",
+      "foreign_net": 1671,
+      "trust_net": 300,
+      "dealer_self_net": 22,
+      "dealer_hedge_net": 73,
+      "total_with_hedge": 2066,
+      "total_no_hedge": 1993
+    },
+    {
+      "code": "2489",
+      "name": "瑞軒",
+      "foreign_net": 1869,
+      "trust_net": -1,
+      "dealer_self_net": 87,
+      "dealer_hedge_net": 48,
+      "total_with_hedge": 2003,
+      "total_no_hedge": 1955
     },
     {
       "code": "2883",
       "name": "凱基金",
-      "foreign_net": -8587,
-      "trust_net": 3015,
-      "dealer_self_net": 41,
-      "dealer_hedge_net": 591,
-      "total_with_hedge": -4940,
-      "total_no_hedge": -5531
+      "foreign_net": 341,
+      "trust_net": 1441,
+      "dealer_self_net": 53,
+      "dealer_hedge_net": 455,
+      "total_with_hedge": 2290,
+      "total_no_hedge": 1835
     },
     {
-      "code": "2610",
-      "name": "華航",
-      "foreign_net": -7641,
-      "trust_net": 1850,
-      "dealer_self_net": -62,
-      "dealer_hedge_net": 185,
-      "total_with_hedge": -5668,
-      "total_no_hedge": -5853
-    },
-    {
-      "code": "2801",
-      "name": "彰銀",
-      "foreign_net": -5983,
-      "trust_net": -9,
-      "dealer_self_net": 25,
-      "dealer_hedge_net": 68,
-      "total_with_hedge": -5899,
-      "total_no_hedge": -5967
-    },
-    {
-      "code": "2834",
-      "name": "臺企銀",
-      "foreign_net": -6394,
+      "code": "2371",
+      "name": "大同",
+      "foreign_net": 1715,
       "trust_net": 0,
-      "dealer_self_net": 16,
-      "dealer_hedge_net": 6,
-      "total_with_hedge": -6372,
-      "total_no_hedge": -6378
+      "dealer_self_net": 66,
+      "dealer_hedge_net": 5,
+      "total_with_hedge": 1786,
+      "total_no_hedge": 1781
     },
     {
-      "code": "2880",
-      "name": "華南金",
-      "foreign_net": 17294,
-      "trust_net": -24306,
-      "dealer_self_net": 293,
-      "dealer_hedge_net": -512,
-      "total_with_hedge": -7231,
-      "total_no_hedge": -6719
-    },
-    {
-      "code": "2845",
-      "name": "遠東銀",
-      "foreign_net": 3218,
-      "trust_net": -10209,
+      "code": "3711",
+      "name": "日月光投控",
+      "foreign_net": 1444,
+      "trust_net": 308,
       "dealer_self_net": 7,
+      "dealer_hedge_net": 222,
+      "total_with_hedge": 1981,
+      "total_no_hedge": 1759
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "foreign_net": 71,
+      "trust_net": 1692,
+      "dealer_self_net": -29,
+      "dealer_hedge_net": 14,
+      "total_with_hedge": 1748,
+      "total_no_hedge": 1734
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "foreign_net": 1217,
+      "trust_net": 218,
+      "dealer_self_net": 172,
+      "dealer_hedge_net": 238,
+      "total_with_hedge": 1845,
+      "total_no_hedge": 1607
+    },
+    {
+      "code": "8150",
+      "name": "南茂",
+      "foreign_net": 1293,
+      "trust_net": 0,
+      "dealer_self_net": 276,
+      "dealer_hedge_net": 39,
+      "total_with_hedge": 1608,
+      "total_no_hedge": 1569
+    },
+    {
+      "code": "1504",
+      "name": "東元",
+      "foreign_net": 1530,
+      "trust_net": -8,
+      "dealer_self_net": 41,
+      "dealer_hedge_net": 82,
+      "total_with_hedge": 1645,
+      "total_no_hedge": 1563
+    },
+    {
+      "code": "1314",
+      "name": "中石化",
+      "foreign_net": 1529,
+      "trust_net": 0,
+      "dealer_self_net": 13,
       "dealer_hedge_net": 0,
-      "total_with_hedge": -6984,
-      "total_no_hedge": -6984
+      "total_with_hedge": 1542,
+      "total_no_hedge": 1542
+    },
+    {
+      "code": "6443",
+      "name": "元晶",
+      "foreign_net": 1464,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 1464,
+      "total_no_hedge": 1464
+    },
+    {
+      "code": "9939",
+      "name": "宏全",
+      "foreign_net": 1392,
+      "trust_net": 0,
+      "dealer_self_net": 36,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 1428,
+      "total_no_hedge": 1428
+    },
+    {
+      "code": "2426",
+      "name": "鼎元",
+      "foreign_net": 1365,
+      "trust_net": 0,
+      "dealer_self_net": 1,
+      "dealer_hedge_net": 2,
+      "total_with_hedge": 1368,
+      "total_no_hedge": 1366
+    },
+    {
+      "code": "2615",
+      "name": "萬海",
+      "foreign_net": 1350,
+      "trust_net": 0,
+      "dealer_self_net": 15,
+      "dealer_hedge_net": 103,
+      "total_with_hedge": 1468,
+      "total_no_hedge": 1365
+    },
+    {
+      "code": "2481",
+      "name": "強茂",
+      "foreign_net": 1193,
+      "trust_net": 0,
+      "dealer_self_net": 158,
+      "dealer_hedge_net": 189,
+      "total_with_hedge": 1540,
+      "total_no_hedge": 1351
+    },
+    {
+      "code": "2332",
+      "name": "友訊",
+      "foreign_net": 1315,
+      "trust_net": 0,
+      "dealer_self_net": 9,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 1324,
+      "total_no_hedge": 1324
+    },
+    {
+      "code": "6239",
+      "name": "力成",
+      "foreign_net": 1241,
+      "trust_net": 0,
+      "dealer_self_net": 74,
+      "dealer_hedge_net": 179,
+      "total_with_hedge": 1494,
+      "total_no_hedge": 1315
+    },
+    {
+      "code": "3380",
+      "name": "明泰",
+      "foreign_net": 1296,
+      "trust_net": 0,
+      "dealer_self_net": 12,
+      "dealer_hedge_net": -11,
+      "total_with_hedge": 1297,
+      "total_no_hedge": 1308
+    },
+    {
+      "code": "2388",
+      "name": "威盛",
+      "foreign_net": 1115,
+      "trust_net": 0,
+      "dealer_self_net": 88,
+      "dealer_hedge_net": 14,
+      "total_with_hedge": 1217,
+      "total_no_hedge": 1203
+    },
+    {
+      "code": "2492",
+      "name": "華新科",
+      "foreign_net": 1086,
+      "trust_net": 0,
+      "dealer_self_net": 103,
+      "dealer_hedge_net": 120,
+      "total_with_hedge": 1309,
+      "total_no_hedge": 1189
+    },
+    {
+      "code": "6282",
+      "name": "康舒",
+      "foreign_net": 1190,
+      "trust_net": 0,
+      "dealer_self_net": -24,
+      "dealer_hedge_net": 13,
+      "total_with_hedge": 1179,
+      "total_no_hedge": 1166
+    },
+    {
+      "code": "2393",
+      "name": "億光",
+      "foreign_net": -93,
+      "trust_net": 1273,
+      "dealer_self_net": -24,
+      "dealer_hedge_net": 6,
+      "total_with_hedge": 1162,
+      "total_no_hedge": 1156
+    },
+    {
+      "code": "3704",
+      "name": "合勤控",
+      "foreign_net": 1137,
+      "trust_net": 0,
+      "dealer_self_net": -3,
+      "dealer_hedge_net": 348,
+      "total_with_hedge": 1482,
+      "total_no_hedge": 1134
+    },
+    {
+      "code": "3715",
+      "name": "定穎投控",
+      "foreign_net": 1109,
+      "trust_net": 0,
+      "dealer_self_net": 11,
+      "dealer_hedge_net": 89,
+      "total_with_hedge": 1209,
+      "total_no_hedge": 1120
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "foreign_net": 222,
+      "trust_net": 755,
+      "dealer_self_net": 115,
+      "dealer_hedge_net": 151,
+      "total_with_hedge": 1243,
+      "total_no_hedge": 1092
+    },
+    {
+      "code": "3673",
+      "name": "TPK-KY",
+      "foreign_net": 989,
+      "trust_net": 0,
+      "dealer_self_net": 95,
+      "dealer_hedge_net": 67,
+      "total_with_hedge": 1151,
+      "total_no_hedge": 1084
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "foreign_net": 453,
+      "trust_net": 442,
+      "dealer_self_net": 141,
+      "dealer_hedge_net": 166,
+      "total_with_hedge": 1202,
+      "total_no_hedge": 1036
+    },
+    {
+      "code": "3576",
+      "name": "聯合再生",
+      "foreign_net": 1023,
+      "trust_net": 0,
+      "dealer_self_net": 3,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 1026,
+      "total_no_hedge": 1026
+    },
+    {
+      "code": "6919",
+      "name": "康霈*",
+      "foreign_net": 997,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": -9,
+      "total_with_hedge": 988,
+      "total_no_hedge": 997
+    },
+    {
+      "code": "3450",
+      "name": "聯鈞",
+      "foreign_net": 985,
+      "trust_net": 0,
+      "dealer_self_net": 1,
+      "dealer_hedge_net": 24,
+      "total_with_hedge": 1010,
+      "total_no_hedge": 986
+    },
+    {
+      "code": "3022",
+      "name": "威強電",
+      "foreign_net": 977,
+      "trust_net": -15,
+      "dealer_self_net": -8,
+      "dealer_hedge_net": 159,
+      "total_with_hedge": 1113,
+      "total_no_hedge": 954
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "foreign_net": 1022,
+      "trust_net": -91,
+      "dealer_self_net": 10,
+      "dealer_hedge_net": 155,
+      "total_with_hedge": 1096,
+      "total_no_hedge": 941
+    },
+    {
+      "code": "2328",
+      "name": "廣宇",
+      "foreign_net": 718,
+      "trust_net": 0,
+      "dealer_self_net": 218,
+      "dealer_hedge_net": 23,
+      "total_with_hedge": 959,
+      "total_no_hedge": 936
+    },
+    {
+      "code": "6753",
+      "name": "龍德造船",
+      "foreign_net": 567,
+      "trust_net": 360,
+      "dealer_self_net": 1,
+      "dealer_hedge_net": 35,
+      "total_with_hedge": 963,
+      "total_no_hedge": 928
+    },
+    {
+      "code": "2312",
+      "name": "金寶",
+      "foreign_net": 741,
+      "trust_net": -11,
+      "dealer_self_net": 150,
+      "dealer_hedge_net": 297,
+      "total_with_hedge": 1177,
+      "total_no_hedge": 880
+    },
+    {
+      "code": "3596",
+      "name": "智易",
+      "foreign_net": 1564,
+      "trust_net": -723,
+      "dealer_self_net": 38,
+      "dealer_hedge_net": -2,
+      "total_with_hedge": 877,
+      "total_no_hedge": 879
+    },
+    {
+      "code": "3706",
+      "name": "神達",
+      "foreign_net": 1376,
+      "trust_net": -383,
+      "dealer_self_net": -122,
+      "dealer_hedge_net": 38,
+      "total_with_hedge": 909,
+      "total_no_hedge": 871
+    },
+    {
+      "code": "8926",
+      "name": "台汽電",
+      "foreign_net": -32,
+      "trust_net": 590,
+      "dealer_self_net": 302,
+      "dealer_hedge_net": -5,
+      "total_with_hedge": 855,
+      "total_no_hedge": 860
+    },
+    {
+      "code": "9910",
+      "name": "豐泰",
+      "foreign_net": 825,
+      "trust_net": 0,
+      "dealer_self_net": 13,
+      "dealer_hedge_net": -37,
+      "total_with_hedge": 801,
+      "total_no_hedge": 838
+    },
+    {
+      "code": "1229",
+      "name": "聯華",
+      "foreign_net": -293,
+      "trust_net": 1101,
+      "dealer_self_net": 23,
+      "dealer_hedge_net": 20,
+      "total_with_hedge": 851,
+      "total_no_hedge": 831
+    },
+    {
+      "code": "2323",
+      "name": "中環",
+      "foreign_net": 750,
+      "trust_net": 0,
+      "dealer_self_net": 52,
+      "dealer_hedge_net": -23,
+      "total_with_hedge": 779,
+      "total_no_hedge": 802
+    },
+    {
+      "code": "6285",
+      "name": "啟碁",
+      "foreign_net": 537,
+      "trust_net": -70,
+      "dealer_self_net": 332,
+      "dealer_hedge_net": 193,
+      "total_with_hedge": 992,
+      "total_no_hedge": 799
+    },
+    {
+      "code": "6108",
+      "name": "競國",
+      "foreign_net": 783,
+      "trust_net": 0,
+      "dealer_self_net": 3,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 786,
+      "total_no_hedge": 786
+    },
+    {
+      "code": "2405",
+      "name": "輔信",
+      "foreign_net": 771,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 771,
+      "total_no_hedge": 771
+    },
+    {
+      "code": "2881",
+      "name": "富邦金",
+      "foreign_net": 579,
+      "trust_net": 77,
+      "dealer_self_net": 111,
+      "dealer_hedge_net": 172,
+      "total_with_hedge": 939,
+      "total_no_hedge": 767
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "foreign_net": -655,
+      "trust_net": 694,
+      "dealer_self_net": 674,
+      "dealer_hedge_net": 279,
+      "total_with_hedge": 992,
+      "total_no_hedge": 713
+    },
+    {
+      "code": "2603",
+      "name": "長榮",
+      "foreign_net": -313,
+      "trust_net": 999,
+      "dealer_self_net": 12,
+      "dealer_hedge_net": 123,
+      "total_with_hedge": 821,
+      "total_no_hedge": 698
+    },
+    {
+      "code": "5243",
+      "name": "乙盛-KY",
+      "foreign_net": 697,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 19,
+      "total_with_hedge": 716,
+      "total_no_hedge": 697
+    },
+    {
+      "code": "1718",
+      "name": "中纖",
+      "foreign_net": 662,
+      "trust_net": 0,
+      "dealer_self_net": 32,
+      "dealer_hedge_net": 10,
+      "total_with_hedge": 704,
+      "total_no_hedge": 694
+    },
+    {
+      "code": "2357",
+      "name": "華碩",
+      "foreign_net": -105,
+      "trust_net": 807,
+      "dealer_self_net": -19,
+      "dealer_hedge_net": 33,
+      "total_with_hedge": 716,
+      "total_no_hedge": 683
+    },
+    {
+      "code": "2912",
+      "name": "統一超",
+      "foreign_net": 877,
+      "trust_net": -197,
+      "dealer_self_net": 2,
+      "dealer_hedge_net": 9,
+      "total_with_hedge": 691,
+      "total_no_hedge": 682
+    },
+    {
+      "code": "4927",
+      "name": "泰鼎-KY",
+      "foreign_net": 673,
+      "trust_net": 0,
+      "dealer_self_net": 3,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 676,
+      "total_no_hedge": 676
+    },
+    {
+      "code": "4526",
+      "name": "東台",
+      "foreign_net": 682,
+      "trust_net": 0,
+      "dealer_self_net": -11,
+      "dealer_hedge_net": 3,
+      "total_with_hedge": 674,
+      "total_no_hedge": 671
     },
     {
       "code": "2887",
       "name": "台新新光金",
-      "foreign_net": -27095,
-      "trust_net": 19678,
-      "dealer_self_net": 14,
-      "dealer_hedge_net": 2325,
-      "total_with_hedge": -5078,
-      "total_no_hedge": -7403
+      "foreign_net": -2347,
+      "trust_net": 2988,
+      "dealer_self_net": 28,
+      "dealer_hedge_net": 354,
+      "total_with_hedge": 1023,
+      "total_no_hedge": 669
     },
     {
-      "code": "2886",
-      "name": "兆豐金",
-      "foreign_net": 10398,
-      "trust_net": -18201,
-      "dealer_self_net": 263,
-      "dealer_hedge_net": 193,
-      "total_with_hedge": -7347,
-      "total_no_hedge": -7540
+      "code": "2812",
+      "name": "台中銀",
+      "foreign_net": 661,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 661,
+      "total_no_hedge": 661
     },
     {
-      "code": "2890",
-      "name": "永豐金",
-      "foreign_net": -6897,
-      "trust_net": -1644,
-      "dealer_self_net": -95,
-      "dealer_hedge_net": 362,
-      "total_with_hedge": -8274,
-      "total_no_hedge": -8636
+      "code": "2851",
+      "name": "中再保",
+      "foreign_net": -449,
+      "trust_net": 999,
+      "dealer_self_net": 101,
+      "dealer_hedge_net": 6,
+      "total_with_hedge": 657,
+      "total_no_hedge": 651
+    },
+    {
+      "code": "2359",
+      "name": "所羅門",
+      "foreign_net": 626,
+      "trust_net": 0,
+      "dealer_self_net": -5,
+      "dealer_hedge_net": -71,
+      "total_with_hedge": 550,
+      "total_no_hedge": 621
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "foreign_net": 558,
+      "trust_net": 55,
+      "dealer_self_net": 6,
+      "dealer_hedge_net": 32,
+      "total_with_hedge": 651,
+      "total_no_hedge": 619
+    },
+    {
+      "code": "2455",
+      "name": "全新",
+      "foreign_net": 277,
+      "trust_net": 276,
+      "dealer_self_net": 48,
+      "dealer_hedge_net": 85,
+      "total_with_hedge": 686,
+      "total_no_hedge": 601
+    },
+    {
+      "code": "9934",
+      "name": "成霖",
+      "foreign_net": 92,
+      "trust_net": 500,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 592,
+      "total_no_hedge": 592
+    },
+    {
+      "code": "1709",
+      "name": "和益",
+      "foreign_net": 576,
+      "trust_net": 0,
+      "dealer_self_net": 12,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 588,
+      "total_no_hedge": 588
+    },
+    {
+      "code": "6456",
+      "name": "GIS-KY",
+      "foreign_net": 583,
+      "trust_net": 0,
+      "dealer_self_net": 4,
+      "dealer_hedge_net": 11,
+      "total_with_hedge": 598,
+      "total_no_hedge": 587
+    },
+    {
+      "code": "6226",
+      "name": "光鼎",
+      "foreign_net": 566,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 566,
+      "total_no_hedge": 566
+    },
+    {
+      "code": "1609",
+      "name": "大亞",
+      "foreign_net": 578,
+      "trust_net": 0,
+      "dealer_self_net": -19,
+      "dealer_hedge_net": -1,
+      "total_with_hedge": 558,
+      "total_no_hedge": 559
+    },
+    {
+      "code": "2365",
+      "name": "昆盈",
+      "foreign_net": 583,
+      "trust_net": 0,
+      "dealer_self_net": -29,
+      "dealer_hedge_net": -1,
+      "total_with_hedge": 553,
+      "total_no_hedge": 554
+    },
+    {
+      "code": "2406",
+      "name": "國碩",
+      "foreign_net": 553,
+      "trust_net": 0,
+      "dealer_self_net": -1,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": 552,
+      "total_no_hedge": 552
+    },
+    {
+      "code": "3035",
+      "name": "智原",
+      "foreign_net": 414,
+      "trust_net": 0,
+      "dealer_self_net": 129,
+      "dealer_hedge_net": 46,
+      "total_with_hedge": 589,
+      "total_no_hedge": 543
+    },
+    {
+      "code": "1714",
+      "name": "和桐",
+      "foreign_net": 531,
+      "trust_net": 0,
+      "dealer_self_net": 10,
+      "dealer_hedge_net": 40,
+      "total_with_hedge": 581,
+      "total_no_hedge": 541
+    },
+    {
+      "code": "1711",
+      "name": "永光",
+      "foreign_net": 518,
+      "trust_net": 0,
+      "dealer_self_net": 0,
+      "dealer_hedge_net": 6,
+      "total_with_hedge": 524,
+      "total_no_hedge": 518
+    },
+    {
+      "code": "2618",
+      "name": "長榮航",
+      "foreign_net": 1270,
+      "trust_net": -2422,
+      "dealer_self_net": 9,
+      "dealer_hedge_net": 93,
+      "total_with_hedge": -1050,
+      "total_no_hedge": -1143
+    },
+    {
+      "code": "2897",
+      "name": "王道銀行",
+      "foreign_net": -1240,
+      "trust_net": 0,
+      "dealer_self_net": 74,
+      "dealer_hedge_net": 1,
+      "total_with_hedge": -1165,
+      "total_no_hedge": -1166
+    },
+    {
+      "code": "2374",
+      "name": "佳能",
+      "foreign_net": -1247,
+      "trust_net": 1,
+      "dealer_self_net": -11,
+      "dealer_hedge_net": 10,
+      "total_with_hedge": -1247,
+      "total_no_hedge": -1257
+    },
+    {
+      "code": "3045",
+      "name": "台灣大",
+      "foreign_net": 1106,
+      "trust_net": -2104,
+      "dealer_self_net": -277,
+      "dealer_hedge_net": 9,
+      "total_with_hedge": -1266,
+      "total_no_hedge": -1275
+    },
+    {
+      "code": "2412",
+      "name": "中華電",
+      "foreign_net": 2566,
+      "trust_net": -4334,
+      "dealer_self_net": 417,
+      "dealer_hedge_net": 80,
+      "total_with_hedge": -1271,
+      "total_no_hedge": -1351
+    },
+    {
+      "code": "3311",
+      "name": "閎暉",
+      "foreign_net": -1510,
+      "trust_net": 0,
+      "dealer_self_net": -4,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": -1514,
+      "total_no_hedge": -1514
+    },
+    {
+      "code": "1101",
+      "name": "台泥",
+      "foreign_net": -1607,
+      "trust_net": 0,
+      "dealer_self_net": 54,
+      "dealer_hedge_net": 312,
+      "total_with_hedge": -1241,
+      "total_no_hedge": -1553
+    },
+    {
+      "code": "2889",
+      "name": "國票金",
+      "foreign_net": -1673,
+      "trust_net": 0,
+      "dealer_self_net": 4,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": -1669,
+      "total_no_hedge": -1669
+    },
+    {
+      "code": "3702",
+      "name": "大聯大",
+      "foreign_net": -4436,
+      "trust_net": 2262,
+      "dealer_self_net": 3,
+      "dealer_hedge_net": -713,
+      "total_with_hedge": -2884,
+      "total_no_hedge": -2171
+    },
+    {
+      "code": "0052",
+      "name": "富邦科技",
+      "foreign_net": -2321,
+      "trust_net": 0,
+      "dealer_self_net": -155,
+      "dealer_hedge_net": 5197,
+      "total_with_hedge": 2721,
+      "total_no_hedge": -2476
+    },
+    {
+      "code": "2884",
+      "name": "玉山金",
+      "foreign_net": -2681,
+      "trust_net": 44,
+      "dealer_self_net": 24,
+      "dealer_hedge_net": 506,
+      "total_with_hedge": -2107,
+      "total_no_hedge": -2613
+    },
+    {
+      "code": "2903",
+      "name": "遠百",
+      "foreign_net": -669,
+      "trust_net": -1986,
+      "dealer_self_net": 25,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": -2630,
+      "total_no_hedge": -2630
+    },
+    {
+      "code": "5880",
+      "name": "合庫金",
+      "foreign_net": -2804,
+      "trust_net": 38,
+      "dealer_self_net": 55,
+      "dealer_hedge_net": 296,
+      "total_with_hedge": -2415,
+      "total_no_hedge": -2711
+    },
+    {
+      "code": "2892",
+      "name": "第一金",
+      "foreign_net": -1095,
+      "trust_net": -1905,
+      "dealer_self_net": 94,
+      "dealer_hedge_net": -485,
+      "total_with_hedge": -3391,
+      "total_no_hedge": -2906
+    },
+    {
+      "code": "1536",
+      "name": "和大",
+      "foreign_net": -3082,
+      "trust_net": 0,
+      "dealer_self_net": 86,
+      "dealer_hedge_net": 102,
+      "total_with_hedge": -2894,
+      "total_no_hedge": -2996
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "foreign_net": -4112,
+      "trust_net": 551,
+      "dealer_self_net": 6,
+      "dealer_hedge_net": -19,
+      "total_with_hedge": -3574,
+      "total_no_hedge": -3555
+    },
+    {
+      "code": "3189",
+      "name": "景碩",
+      "foreign_net": -4564,
+      "trust_net": 610,
+      "dealer_self_net": 53,
+      "dealer_hedge_net": 44,
+      "total_with_hedge": -3857,
+      "total_no_hedge": -3901
+    },
+    {
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "foreign_net": -3765,
+      "trust_net": -388,
+      "dealer_self_net": 130,
+      "dealer_hedge_net": 253,
+      "total_with_hedge": -3770,
+      "total_no_hedge": -4023
     },
     {
       "code": "2105",
       "name": "正新",
-      "foreign_net": -18644,
-      "trust_net": 3053,
-      "dealer_self_net": 74,
-      "dealer_hedge_net": 47,
-      "total_with_hedge": -15470,
-      "total_no_hedge": -15517
+      "foreign_net": -3146,
+      "trust_net": -1253,
+      "dealer_self_net": 10,
+      "dealer_hedge_net": 53,
+      "total_with_hedge": -4336,
+      "total_no_hedge": -4389
+    },
+    {
+      "code": "1402",
+      "name": "遠東新",
+      "foreign_net": -2374,
+      "trust_net": -2896,
+      "dealer_self_net": 22,
+      "dealer_hedge_net": 112,
+      "total_with_hedge": -5136,
+      "total_no_hedge": -5248
+    },
+    {
+      "code": "1102",
+      "name": "亞泥",
+      "foreign_net": -5153,
+      "trust_net": -30,
+      "dealer_self_net": -76,
+      "dealer_hedge_net": 155,
+      "total_with_hedge": -5104,
+      "total_no_hedge": -5259
+    },
+    {
+      "code": "2834",
+      "name": "臺企銀",
+      "foreign_net": -5343,
+      "trust_net": 0,
+      "dealer_self_net": 48,
+      "dealer_hedge_net": 298,
+      "total_with_hedge": -4997,
+      "total_no_hedge": -5295
+    },
+    {
+      "code": "2845",
+      "name": "遠東銀",
+      "foreign_net": 105,
+      "trust_net": -6493,
+      "dealer_self_net": 405,
+      "dealer_hedge_net": 0,
+      "total_with_hedge": -5983,
+      "total_no_hedge": -5983
+    },
+    {
+      "code": "2801",
+      "name": "彰銀",
+      "foreign_net": -6236,
+      "trust_net": 0,
+      "dealer_self_net": 48,
+      "dealer_hedge_net": 186,
+      "total_with_hedge": -6002,
+      "total_no_hedge": -6188
+    },
+    {
+      "code": "8422",
+      "name": "可寧衛*",
+      "foreign_net": -1202,
+      "trust_net": -5514,
+      "dealer_self_net": -6,
+      "dealer_hedge_net": 13,
+      "total_with_hedge": -6709,
+      "total_no_hedge": -6722
     },
     {
       "code": "2891",
       "name": "中信金",
-      "foreign_net": 75843,
-      "trust_net": -97135,
-      "dealer_self_net": -76,
-      "dealer_hedge_net": 349,
-      "total_with_hedge": -21019,
-      "total_no_hedge": -21368
+      "foreign_net": 1828,
+      "trust_net": -9255,
+      "dealer_self_net": 187,
+      "dealer_hedge_net": 170,
+      "total_with_hedge": -7070,
+      "total_no_hedge": -7240
+    },
+    {
+      "code": "2890",
+      "name": "永豐金",
+      "foreign_net": -6231,
+      "trust_net": -2102,
+      "dealer_self_net": 71,
+      "dealer_hedge_net": -344,
+      "total_with_hedge": -8606,
+      "total_no_hedge": -8262
+    },
+    {
+      "code": "2610",
+      "name": "華航",
+      "foreign_net": -9711,
+      "trust_net": 704,
+      "dealer_self_net": 102,
+      "dealer_hedge_net": 165,
+      "total_with_hedge": -8740,
+      "total_no_hedge": -8905
+    },
+    {
+      "code": "2880",
+      "name": "華南金",
+      "foreign_net": 13459,
+      "trust_net": -24225,
+      "dealer_self_net": 95,
+      "dealer_hedge_net": 313,
+      "total_with_hedge": -10358,
+      "total_no_hedge": -10671
+    },
+    {
+      "code": "2886",
+      "name": "兆豐金",
+      "foreign_net": 5848,
+      "trust_net": -18463,
+      "dealer_self_net": 88,
+      "dealer_hedge_net": 4,
+      "total_with_hedge": -12523,
+      "total_no_hedge": -12527
     }
   ]
 }
