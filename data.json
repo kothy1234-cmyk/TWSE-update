@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 09:24:41",
+  "updated_at": "2026-12-30 08:59:35",
   "trade_date": "2026-12-29",
   "taiex": {
     "close": 38774.44,
@@ -8,10 +8,10 @@
   "market_summary_billion": {
     "自營商(自行買賣)": 50.32,
     "自營商(避險)": 23.11,
-    "投信": 80.55,
+    "投信": 83.23,
     "外資及陸資(不含外資自營商)": 224.44,
     "外資自營商": 0.0,
-    "合計": 378.42
+    "合計": 381.1
   },
   "futures_net_oi": {
     "foreign_tx_net_oi": -101994,
@@ -450,6 +450,16 @@
       "total_no_hedge": 1428
     },
     {
+      "code": "6416",
+      "name": "瑞祺電通",
+      "foreign_net": 379,
+      "trust_net": 968,
+      "dealer_self_net": 19,
+      "dealer_hedge_net": 27,
+      "total_with_hedge": 1393,
+      "total_no_hedge": 1366
+    },
+    {
       "code": "2426",
       "name": "鼎元",
       "foreign_net": 1365,
@@ -700,6 +710,16 @@
       "total_no_hedge": 871
     },
     {
+      "code": "2881",
+      "name": "富邦金",
+      "foreign_net": 579,
+      "trust_net": 173,
+      "dealer_self_net": 111,
+      "dealer_hedge_net": 172,
+      "total_with_hedge": 1035,
+      "total_no_hedge": 863
+    },
+    {
       "code": "8926",
       "name": "台汽電",
       "foreign_net": -32,
@@ -770,24 +790,14 @@
       "total_no_hedge": 771
     },
     {
-      "code": "2881",
-      "name": "富邦金",
-      "foreign_net": 579,
-      "trust_net": 77,
-      "dealer_self_net": 111,
-      "dealer_hedge_net": 172,
-      "total_with_hedge": 939,
-      "total_no_hedge": 767
-    },
-    {
       "code": "2330",
       "name": "台積電",
       "foreign_net": -655,
-      "trust_net": 694,
+      "trust_net": 690,
       "dealer_self_net": 674,
       "dealer_hedge_net": 279,
-      "total_with_hedge": 992,
-      "total_no_hedge": 713
+      "total_with_hedge": 988,
+      "total_no_hedge": 709
     },
     {
       "code": "2603",
@@ -898,16 +908,6 @@
       "dealer_hedge_net": -71,
       "total_with_hedge": 550,
       "total_no_hedge": 621
-    },
-    {
-      "code": "1560",
-      "name": "中砂",
-      "foreign_net": 558,
-      "trust_net": 55,
-      "dealer_self_net": 6,
-      "dealer_hedge_net": 32,
-      "total_with_hedge": 651,
-      "total_no_hedge": 619
     },
     {
       "code": "2455",
